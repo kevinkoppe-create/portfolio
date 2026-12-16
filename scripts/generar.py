@@ -34,6 +34,7 @@ T = {
         "ux_titulo": "Proyectos de UX", "ux_bajada": "Casos de producto, con decisiones, aprendizajes y resultados.",
         "pub_titulo": "Publicidad", "pub_bajada": "Campañas y acciones digitales para marcas.",
         "pm_titulo": "Product Manager", "pm_bajada": "Esta sección está en construcción. Muy pronto.",
+        "historia": [("desafio", "El desafío"), ("idea", "La idea"), ("resultados", "Resultados"), ("rol", "Mi rol")],
         "ver": "Ver caso", "volver": "Volver a proyectos", "siguiente": "Siguiente caso",
         "contacto_titulo": "¿Charlamos?", "escribime": "Escribime", "linkedin": "LinkedIn",
     },
@@ -53,6 +54,7 @@ T = {
         "ux_titulo": "UX work", "ux_bajada": "Product case studies, with decisions, learnings and results.",
         "pub_titulo": "Advertising", "pub_bajada": "Digital campaigns and activations for brands.",
         "pm_titulo": "Product Manager", "pm_bajada": "This section is under construction. Coming soon.",
+        "historia": [("desafio", "The challenge"), ("idea", "The idea"), ("resultados", "Results"), ("rol", "My role")],
         "ver": "View case", "volver": "Back to work", "siguiente": "Next case",
         "contacto_titulo": "Let's talk", "escribime": "Email me", "linkedin": "LinkedIn",
     },
@@ -127,6 +129,15 @@ def tarjeta(t, p, i, total):
       </a>"""
 
 
+def tarjeta_chica(t, p):
+    return f"""
+      <a class="mini" href="{url_caso(t, p['slug'])}">
+        <div class="caso-img"><img src="/img/{p['cover']}" alt="{escape(p['titulo'][t['lang']])}" loading="lazy"></div>
+        <p class="meta">{escape(p['cliente'])} · {p['anio']}</p>
+        <h3>{escape(p['titulo'][t['lang']])}</h3>
+      </a>"""
+
+
 def home(t):
     b = t["bloques"]
     ux = PROYECTOS["ux"]
@@ -172,7 +183,7 @@ def home(t):
       <p class="etiqueta">{b[1][0]}</p>
       <h2>{t['pub_titulo']}</h2>
       <p class="seccion-bajada">{t['pub_bajada']}</p>
-      {''.join(tarjeta(t, p, i + 1, len(pub)) for i, p in enumerate(pub))}
+      <div class="grilla">{''.join(tarjeta_chica(t, p) for p in pub)}</div>
     </section>
 
     <section class="seccion pm" id="pm">
@@ -187,6 +198,8 @@ def home(t):
 def modulo(slug, m):
     if m["t"] == "img":
         return f'<img src="/casos/{slug}/{m["src"]}" alt="" loading="lazy">'
+    if m["t"] == "clip":
+        return f'<video src="/casos/{slug}/{m["src"]}" controls preload="metadata" playsinline></video>'
     if m["t"] == "video":
         return f'<video src="/casos/{slug}/{m["src"]}" autoplay loop muted playsinline></video>'
     return f'<div class="embed"><iframe src="{escape(m["src"])}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>'
@@ -195,12 +208,19 @@ def modulo(slug, m):
 def caso(t, p, siguiente, seccion):
     lang = t["lang"]
     cuerpo = "\n      ".join(modulo(p["slug"], m) for m in MODULOS[p["slug"]])
+    # Bloques de historia (desafío, idea, resultados, mi rol): solo aparecen si tienen texto.
+    historia = "".join(
+        f'<div class="historia-item"><p class="etiqueta">{nombre}</p><p>{escape(p[clave][lang])}</p></div>'
+        for clave, nombre in t["historia"] if p.get(clave)
+    )
+    historia = f'<div class="historia">{historia}</div>' if historia else ""
     return cabecera(t, f"{escape(p['titulo'][lang])} · Kevin Marc Koppe", url_caso(T[t['otro']], p["slug"])) + f"""
   <main class="caso-pagina">
     <a class="volver" href="{t['base']}#{seccion}">← {t['volver']}</a>
     <p class="meta">{escape(p['cliente'])} · {p['anio']}</p>
     <h1>{escape(p['titulo'][lang])}</h1>
     <p class="bajada">{escape(p['resumen'][lang])}</p>
+    {historia}
     <div class="modulos">
       {cuerpo}
     </div>

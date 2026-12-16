@@ -33,8 +33,8 @@
    "src": "img/08.webp"
   },
   {
-   "t": "embed",
-   "src": "https://www-ccv.adobe.io/v1/player/ccv/V3VkPCyWLca/embed?api_key=behance1&bgcolor=%23191919"
+   "t": "clip",
+   "src": "img/papa-noel.mp4"
   },
   {
    "t": "video",
@@ -517,8 +517,8 @@
    "src": "img/01.webp"
   },
   {
-   "t": "embed",
-   "src": "https://www-ccv.adobe.io/v1/player/ccv/I695wGbJxAV/embed?api_key=behance1&bgcolor=%23191919"
+   "t": "clip",
+   "src": "img/story-check.mp4"
   }
  ],
  "fleni": [
@@ -527,22 +527,22 @@
    "src": "img/01.webp"
   },
   {
-   "t": "embed",
-   "src": "https://www-ccv.adobe.io/v1/player/ccv/HJb4bVXWsKd/embed?api_key=behance1&bgcolor=%23191919"
+   "t": "clip",
+   "src": "img/fleni.mp4"
   }
  ],
  "answer": [
   {
-   "t": "embed",
-   "src": "https://www-ccv.adobe.io/v1/player/ccv/5jvSGm3QVqt/embed?api_key=behance1&bgcolor=%23191919"
+   "t": "clip",
+   "src": "img/answer-1.mp4"
   },
   {
-   "t": "embed",
-   "src": "https://www-ccv.adobe.io/v1/player/ccv/9PaogjPAu9G/embed?api_key=behance1&bgcolor=%23191919"
+   "t": "clip",
+   "src": "img/answer-2.mp4"
   },
   {
-   "t": "embed",
-   "src": "https://www-ccv.adobe.io/v1/player/ccv/CDK7gATTzTL/embed?api_key=behance1&bgcolor=%23191919"
+   "t": "clip",
+   "src": "img/answer-3.mp4"
   }
  ],
  "pinta-playa": [

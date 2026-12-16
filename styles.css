@@ -138,3 +138,20 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
   .bloques { grid-template-columns: 1fr; }
   .bloque { min-height: 160px; }
 }
+
+/* ---------- Grilla de publicidad ---------- */
+.grilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
+.mini { text-decoration: none; }
+.mini .caso-img { margin-bottom: 16px; }
+.mini:hover .caso-img img { transform: scale(1.04); }
+.mini h3 { font-size: 1.35rem; margin: 0; }
+
+/* ---------- Historia de cada caso ---------- */
+.historia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 48px; }
+.historia-item { background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); padding: 24px; }
+.historia-item p:last-child { margin: 0; }
+.modulos video[controls] { background: #000; }
+
+@media (max-width: 760px) {
+  .grilla, .historia { grid-template-columns: 1fr; }
+}
