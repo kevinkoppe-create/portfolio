@@ -513,10 +513,6 @@
  ],
  "story-check": [
   {
-   "t": "img",
-   "src": "img/01.webp"
-  },
-  {
    "t": "clip",
    "src": "img/story-check.mp4"
   }
