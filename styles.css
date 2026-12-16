@@ -155,3 +155,9 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
 @media (max-width: 760px) {
   .grilla, .historia { grid-template-columns: 1fr; }
 }
+
+/* ---------- Páginas de categoría ---------- */
+.categoria { padding-top: 56px; }
+.categoria h1 { font-size: clamp(2.6rem, 7vw, 4.8rem); font-weight: 800; margin: 0 0 24px; }
+.bloque.pronto { cursor: default; opacity: .85; }
+.bloque.pronto:hover { transform: none; }
