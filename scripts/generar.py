@@ -14,8 +14,8 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROYECTOS = json.load(open(os.path.join(RAIZ, "scripts", "proyectos.json"), encoding="utf-8"))
 MODULOS = json.load(open(os.path.join(RAIZ, "scripts", "modulos.json"), encoding="utf-8"))
 
-EMAIL = ""      # completar, por ejemplo "hola@kevinkoppe.com"
-LINKEDIN = ""   # completar con la URL de tu perfil
+EMAIL = "kevinkoppe@gmail.com"
+LINKEDIN = "https://www.linkedin.com/in/kevin-koppe"
 
 T = {
     "es": {
@@ -60,7 +60,7 @@ T = {
 
 # Recorrido: empresa y años. Revisar y completar.
 RECORRIDO = [
-    ("ueno bank", "2025 — hoy", "2025 — now"),
+    ("ueno bank", "2024 — 2026", "2024 — 2026"),
     ("Naranja X", "2022", "2022"),
     ("Digitas Argentina", "2019", "2019"),
 ]
