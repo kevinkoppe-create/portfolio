@@ -35,6 +35,7 @@ T = {
         "pub_titulo": "Publicidad", "pub_bajada": "Campañas y acciones digitales para marcas.",
         "pm_titulo": "Product Manager", "pm_bajada": "Esta sección está en construcción. Muy pronto.",
         "historia": [("desafio", "El desafío"), ("idea", "La idea"), ("resultados", "Resultados"), ("rol", "Mi rol")],
+        "inicio": "Volver al inicio",
         "ver": "Ver caso", "volver": "Volver a proyectos", "siguiente": "Siguiente caso",
         "contacto_titulo": "¿Charlamos?", "escribime": "Escribime", "linkedin": "LinkedIn",
     },
@@ -55,6 +56,7 @@ T = {
         "pub_titulo": "Advertising", "pub_bajada": "Digital campaigns and activations for brands.",
         "pm_titulo": "Product Manager", "pm_bajada": "This section is under construction. Coming soon.",
         "historia": [("desafio", "The challenge"), ("idea", "The idea"), ("resultados", "Results"), ("rol", "My role")],
+        "inicio": "Back to home",
         "ver": "View case", "volver": "Back to work", "siguiente": "Next case",
         "contacto_titulo": "Let's talk", "escribime": "Email me", "linkedin": "LinkedIn",
     },
@@ -159,9 +161,9 @@ def home(t):
     </section>
 
     <section class="bloques" id="proyectos">
-      <a class="bloque azul" href="#ux"><span class="grande">{b[0][0]}</span><span>{b[0][1]}</span></a>
-      <a class="bloque naranja" href="#publicidad"><span class="grande">{b[1][0]}</span><span>{b[1][1]}</span></a>
-      <a class="bloque negro" href="#pm"><span class="grande">{b[2][0]}</span><span>{b[2][1]}</span></a>
+      <a class="bloque azul" href="{t['base']}ux/"><span class="grande">{b[0][0]}</span><span>{b[0][1]}</span></a>
+      <a class="bloque naranja" href="{t['base']}publicidad/"><span class="grande">{b[1][0]}</span><span>{b[1][1]}</span></a>
+      <div class="bloque negro pronto"><span class="grande">{b[2][0]}</span><span>{b[2][1]}</span></div>
     </section>
 
     <section class="sobre" id="sobre-mi">
@@ -172,25 +174,26 @@ def home(t):
       </div>
     </section>
 
-    <section class="seccion" id="ux">
-      <p class="etiqueta">UX</p>
-      <h2>{t['ux_titulo']}</h2>
-      <p class="seccion-bajada">{t['ux_bajada']}</p>
-      {''.join(tarjeta(t, p, i + 1, len(ux)) for i, p in enumerate(ux))}
-    </section>
+  </main>
+""" + pie(t)
 
-    <section class="seccion" id="publicidad">
-      <p class="etiqueta">{b[1][0]}</p>
-      <h2>{t['pub_titulo']}</h2>
-      <p class="seccion-bajada">{t['pub_bajada']}</p>
-      <div class="grilla">{''.join(tarjeta_chica(t, p) for p in pub)}</div>
-    </section>
 
-    <section class="seccion pm" id="pm">
-      <p class="etiqueta">PM</p>
-      <h2>{t['pm_titulo']}</h2>
-      <p class="seccion-bajada">{t['pm_bajada']}</p>
-    </section>
+def categoria(t, seccion):
+    """Página con la lista de proyectos de una categoría (UX o Publicidad)."""
+    lista = PROYECTOS[seccion]
+    if seccion == "ux":
+        etiqueta, titulo, bajada = "UX", t["ux_titulo"], t["ux_bajada"]
+        cuerpo = "".join(tarjeta(t, p, i + 1, len(lista)) for i, p in enumerate(lista))
+    else:
+        etiqueta, titulo, bajada = t["bloques"][1][0], t["pub_titulo"], t["pub_bajada"]
+        cuerpo = f'<div class="grilla">{"".join(tarjeta_chica(t, p) for p in lista)}</div>'
+    return cabecera(t, f"{titulo} · Kevin Marc Koppe", f"{T[t['otro']]['base']}{seccion}/") + f"""
+  <main class="seccion categoria">
+    <a class="volver" href="{t['base']}#proyectos">← {t['inicio']}</a>
+    <p class="etiqueta">{etiqueta}</p>
+    <h1>{titulo}</h1>
+    <p class="seccion-bajada">{bajada}</p>
+    {cuerpo}
   </main>
 """ + pie(t)
 
@@ -216,7 +219,7 @@ def caso(t, p, siguiente, seccion):
     historia = f'<div class="historia">{historia}</div>' if historia else ""
     return cabecera(t, f"{escape(p['titulo'][lang])} · Kevin Marc Koppe", url_caso(T[t['otro']], p["slug"])) + f"""
   <main class="caso-pagina">
-    <a class="volver" href="{t['base']}#{seccion}">← {t['volver']}</a>
+    <a class="volver" href="{t['base']}{seccion}/">← {t['volver']}</a>
     <p class="meta">{escape(p['cliente'])} · {p['anio']}</p>
     <h1>{escape(p['titulo'][lang])}</h1>
     <p class="bajada">{escape(p['resumen'][lang])}</p>
@@ -242,6 +245,8 @@ def escribir(ruta, html):
 for t in T.values():
     carpeta = "" if t["lang"] == "es" else "en/"
     escribir(carpeta + "index.html", home(t))
+    for seccion in ("ux", "publicidad"):
+        escribir(f"{carpeta}{seccion}/index.html", categoria(t, seccion))
     for seccion, lista in (("ux", PROYECTOS["ux"]), ("publicidad", PROYECTOS["publicidad"])):
         for i, p in enumerate(lista):
             escribir(f"{carpeta}casos/{p['slug']}/index.html", caso(t, p, lista[(i + 1) % len(lista)], seccion))
