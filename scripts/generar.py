@@ -70,6 +70,11 @@ RECORRIDO = [
 ]
 
 
+# URL de cada categoría. Evitamos "publicidad" en la URL porque los bloqueadores
+# de anuncios (AdBlock, uBlock) bloquean cualquier dirección que contenga esa palabra.
+RUTA = {"ux": "ux", "publicidad": "campanas"}
+
+
 def cabecera(t, titulo, ruta_otro_idioma):
     return f"""<!DOCTYPE html>
 <html lang="{t['lang']}">
@@ -162,7 +167,7 @@ def home(t):
 
     <section class="bloques" id="proyectos">
       <a class="bloque azul" href="{t['base']}ux/"><span class="grande">{b[0][0]}</span><span>{b[0][1]}</span></a>
-      <a class="bloque naranja" href="{t['base']}publicidad/"><span class="grande">{b[1][0]}</span><span>{b[1][1]}</span></a>
+      <a class="bloque naranja" href="{t['base']}{RUTA['publicidad']}/"><span class="grande">{b[1][0]}</span><span>{b[1][1]}</span></a>
       <div class="bloque negro pronto"><span class="grande">{b[2][0]}</span><span>{b[2][1]}</span></div>
     </section>
 
@@ -187,7 +192,7 @@ def categoria(t, seccion):
     else:
         etiqueta, titulo, bajada = t["bloques"][1][0], t["pub_titulo"], t["pub_bajada"]
         cuerpo = f'<div class="grilla">{"".join(tarjeta_chica(t, p) for p in lista)}</div>'
-    return cabecera(t, f"{titulo} · Kevin Marc Koppe", f"{T[t['otro']]['base']}{seccion}/") + f"""
+    return cabecera(t, f"{titulo} · Kevin Marc Koppe", f"{T[t['otro']]['base']}{RUTA[seccion]}/") + f"""
   <main class="seccion categoria">
     <a class="volver" href="{t['base']}#proyectos">← {t['inicio']}</a>
     <p class="etiqueta">{etiqueta}</p>
@@ -205,7 +210,7 @@ def modulo(slug, m):
         return f'<video src="/casos/{slug}/{m["src"]}" controls preload="metadata" playsinline></video>'
     if m["t"] == "video":
         return f'<video src="/casos/{slug}/{m["src"]}" autoplay loop muted playsinline></video>'
-    return f'<div class="embed"><iframe src="{escape(m["src"])}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>'
+    return f'<div class="marco-video"><iframe src="{escape(m["src"])}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>'
 
 
 def caso(t, p, siguiente, seccion):
@@ -219,7 +224,7 @@ def caso(t, p, siguiente, seccion):
     historia = f'<div class="historia">{historia}</div>' if historia else ""
     return cabecera(t, f"{escape(p['titulo'][lang])} · Kevin Marc Koppe", url_caso(T[t['otro']], p["slug"])) + f"""
   <main class="caso-pagina">
-    <a class="volver" href="{t['base']}{seccion}/">← {t['volver']}</a>
+    <a class="volver" href="{t['base']}{RUTA[seccion]}/">← {t['volver']}</a>
     <p class="meta">{escape(p['cliente'])} · {p['anio']}</p>
     <h1>{escape(p['titulo'][lang])}</h1>
     <p class="bajada">{escape(p['resumen'][lang])}</p>
@@ -246,7 +251,7 @@ for t in T.values():
     carpeta = "" if t["lang"] == "es" else "en/"
     escribir(carpeta + "index.html", home(t))
     for seccion in ("ux", "publicidad"):
-        escribir(f"{carpeta}{seccion}/index.html", categoria(t, seccion))
+        escribir(f"{carpeta}{RUTA[seccion]}/index.html", categoria(t, seccion))
     for seccion, lista in (("ux", PROYECTOS["ux"]), ("publicidad", PROYECTOS["publicidad"])):
         for i, p in enumerate(lista):
             escribir(f"{carpeta}casos/{p['slug']}/index.html", caso(t, p, lista[(i + 1) % len(lista)], seccion))
