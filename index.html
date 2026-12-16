@@ -4,96 +4,190 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kevin Marc Koppe · Content Designer &amp; IA Product Designer</title>
-  <meta name="description" content="Portfolio de Kevin Marc Koppe, Content Designer & IA Product Designer en Buenos Aires.">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Kevin Marc Koppe · Content Designer &amp; IA Product Designer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <header class="hero">
-    <p class="eyebrow">Buenos Aires, Argentina</p>
-    <h1>Kevin Marc Koppe</h1>
-    <p class="role">Content Designer &amp; IA Product Designer</p>
-    <nav class="links">
-      <a href="https://www.behance.net/kevin25_mkb666" target="_blank" rel="noopener">Behance</a>
-      <a href="https://github.com/kevinkoppe-create" target="_blank" rel="noopener">GitHub</a>
+  <header class="barra">
+    <a class="marca" href="/">Kevin Marc Koppe</a>
+    <nav>
+      <a href="/#sobre-mi">Sobre mí</a>
+      <a href="/#proyectos">Proyectos</a>
+      <a href="/#contacto">Contacto</a>
+      <a class="idioma" href="/en/">EN</a>
     </nav>
   </header>
 
   <main>
-    <div class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-tab="ux">UX</button>
-      <button role="tab" aria-selected="false" data-tab="publicidad">Publicidad</button>
-      <button role="tab" aria-selected="false" data-tab="pm" disabled>Product Manager <span>Próximamente</span></button>
-    </div>
+    <section class="hero">
+      <div>
+        <p class="chip"><span class="punto"></span>Disponible para nuevos desafíos · Buenos Aires, Argentina</p>
+        <h1>Hola,<br>soy <span class="subrayado">Kevin</span></h1>
+        <p class="rol">Content Designer &amp; IA Product Designer</p>
+        <p class="bajada">Diseño productos digitales donde las palabras, los datos y la IA trabajan juntos para que las cosas difíciles se vuelvan simples.</p>
+      </div>
+      <div class="foto"><img src="/img/kevin.webp" alt="Kevin Marc Koppe" width="800" height="800"></div>
+    </section>
 
-    <section id="ux" class="grid" role="tabpanel">
-      <a class="card" href="https://www.behance.net/gallery/259470955/uttoki-Activos-Digitales" target="_blank" rel="noopener">
-        <img src="img/uttoki.png" alt="uttoki Activos Digitales" loading="lazy">
-        <h2>uttoki, activos digitales</h2><p>ueno bank · 2026</p>
+    <section class="bloques" id="proyectos">
+      <a class="bloque azul" href="#ux"><span class="grande">UX</span><span>Producto y experiencia</span></a>
+      <a class="bloque naranja" href="#publicidad"><span class="grande">Publicidad</span><span>Campañas y acciones</span></a>
+      <a class="bloque negro" href="#pm"><span class="grande">PM</span><span>Product Manager · Próximamente</span></a>
+    </section>
+
+    <section class="sobre" id="sobre-mi">
+      <h2>Sobre mí</h2>
+      <div class="sobre-grid">
+        <div class="panel"><p class="etiqueta">Mi recorrido</p><ul class="recorrido"><li><strong>ueno bank</strong><span>2025 — hoy</span></li><li><strong>Naranja X</strong><span>2022</span></li><li><strong>Digitas Argentina</strong><span>2019</span></li></ul></div>
+        <div class="panel"><p class="etiqueta">Me especializo en</p><ul class="pills"><li>Content design</li><li>UX writing</li><li>Diseño de producto</li><li>IA aplicada al diseño</li><li>Research</li><li>Sistemas de diseño</li><li>Fintech</li></ul></div>
+      </div>
+    </section>
+
+    <section class="seccion" id="ux">
+      <p class="etiqueta">UX</p>
+      <h2>Proyectos de UX</h2>
+      <p class="seccion-bajada">Casos de producto, con decisiones, aprendizajes y resultados.</p>
+      
+      <a class="caso" href="/casos/uttoki/">
+        <div class="caso-img"><img src="/img/uttoki.png" alt="uttoki, activos digitales" loading="lazy"></div>
+        <div class="caso-texto">
+          <p class="meta">1/8 · ueno bank · 2026</p>
+          <h3>uttoki, activos digitales</h3>
+          <p>Cómo usamos IA para diseñar un producto simple, intuitivo y confiable para comprar y vender activos digitales en Paraguay.</p>
+          <span class="ver">Ver caso →</span>
+        </div>
       </a>
-      <a class="card" href="https://www.behance.net/gallery/240358637/Certificado-de-deposito-de-ahorro-uenobank" target="_blank" rel="noopener">
-        <img src="img/cda.png" alt="Certificado de depósito de ahorro" loading="lazy">
-        <h2>Certificado de depósito de ahorro</h2><p>ueno bank · 2025</p>
+      <a class="caso" href="/casos/cda/">
+        <div class="caso-img"><img src="/img/cda.png" alt="Certificado de depósito de ahorro" loading="lazy"></div>
+        <div class="caso-texto">
+          <p class="meta">2/8 · ueno bank · 2025</p>
+          <h3>Certificado de depósito de ahorro</h3>
+          <p>Lanzamos la versión digital del CDA para eliminar la burocracia y los altos montos de entrada. Más de 19.000 nuevos inversores y 30.000 altas en 12 meses.</p>
+          <span class="ver">Ver caso →</span>
+        </div>
       </a>
-      <a class="card" href="https://www.behance.net/gallery/196321397/Adidas-Run-Lab" target="_blank" rel="noopener">
-        <img src="img/adidas-run-lab.png" alt="Adidas Run Lab" loading="lazy">
-        <h2>Run Lab</h2><p>Adidas · 2024</p>
+      <a class="caso" href="/casos/adidas-run-lab/">
+        <div class="caso-img"><img src="/img/adidas-run-lab.png" alt="Run Lab" loading="lazy"></div>
+        <div class="caso-texto">
+          <p class="meta">3/8 · Adidas · 2024</p>
+          <h3>Run Lab</h3>
+          <p>Diseño de la experiencia digital de Adidas Run Lab.</p>
+          <span class="ver">Ver caso →</span>
+        </div>
       </a>
-      <a class="card" href="https://www.behance.net/gallery/158801897/Cards-redesign" target="_blank" rel="noopener">
-        <img src="img/tarjetas.jpg" alt="Rediseño de tarjetas" loading="lazy">
-        <h2>Rediseño de tarjetas</h2><p>Naranja X · 2022</p>
+      <a class="caso" href="/casos/tarjetas/">
+        <div class="caso-img"><img src="/img/tarjetas.jpg" alt="Rediseño de tarjetas" loading="lazy"></div>
+        <div class="caso-texto">
+          <p class="meta">4/8 · Naranja X · 2022</p>
+          <h3>Rediseño de tarjetas</h3>
+          <p>Rediseño de la experiencia de tarjetas en la app de Naranja X.</p>
+          <span class="ver">Ver caso →</span>
+        </div>
       </a>
-      <a class="card" href="https://www.behance.net/gallery/156424921/Equis-our-illustrations-system" target="_blank" rel="noopener">
-        <img src="img/equis.jpg" alt="Equis, sistema de ilustraciones" loading="lazy">
-        <h2>Equis, nuestro sistema de ilustraciones</h2><p>Naranja X · 2022</p>
+      <a class="caso" href="/casos/equis/">
+        <div class="caso-img"><img src="/img/equis.jpg" alt="Equis, nuestro sistema de ilustraciones" loading="lazy"></div>
+        <div class="caso-texto">
+          <p class="meta">5/8 · Naranja X · 2022</p>
+          <h3>Equis, nuestro sistema de ilustraciones</h3>
+          <p>Un sistema de ilustraciones para darle una voz visual coherente a todo el producto.</p>
+          <span class="ver">Ver caso →</span>
+        </div>
       </a>
-      <a class="card" href="https://www.behance.net/gallery/154866523/A-new-experience-in-paying-services" target="_blank" rel="noopener">
-        <img src="img/pagos-naranja-x.png" alt="Experiencia de pago de servicios" loading="lazy">
-        <h2>Una nueva experiencia de pagos</h2><p>Naranja X · 2022</p>
+      <a class="caso" href="/casos/pagos-naranja-x/">
+        <div class="caso-img"><img src="/img/pagos-naranja-x.png" alt="Una nueva experiencia de pagos" loading="lazy"></div>
+        <div class="caso-texto">
+          <p class="meta">6/8 · Naranja X · 2022</p>
+          <h3>Una nueva experiencia de pagos</h3>
+          <p>Rediseño de la experiencia de pago de servicios para hacerla más simple y rápida.</p>
+          <span class="ver">Ver caso →</span>
+        </div>
       </a>
-      <a class="card" href="https://www.behance.net/gallery/142026109/Santander-Bank-Financial-plan" target="_blank" rel="noopener">
-        <img src="img/santander.webp" alt="Santander, plan financiero" loading="lazy">
-        <h2>A Financial Solution to Empower People</h2><p>Santander · 2022</p>
+      <a class="caso" href="/casos/santander/">
+        <div class="caso-img"><img src="/img/santander.webp" alt="A Financial Solution to Empower People" loading="lazy"></div>
+        <div class="caso-texto">
+          <p class="meta">7/8 · Santander · 2022</p>
+          <h3>A Financial Solution to Empower People</h3>
+          <p>Una herramienta de planificación financiera para ayudar a las personas a ordenar su dinero.</p>
+          <span class="ver">Ver caso →</span>
+        </div>
       </a>
-      <a class="card" href="https://www.behance.net/gallery/91671889/UXUI-desing-for-Coca-Cola" target="_blank" rel="noopener">
-        <img src="img/papa-noel.webp" alt="El Llamado de Papá Noel" loading="lazy">
-        <h2>El Llamado de Papá Noel</h2><p>Coca-Cola · 2020</p>
+      <a class="caso" href="/casos/papa-noel/">
+        <div class="caso-img"><img src="/img/papa-noel.webp" alt="El Llamado de Papá Noel" loading="lazy"></div>
+        <div class="caso-texto">
+          <p class="meta">8/8 · Coca-Cola · 2020</p>
+          <h3>El Llamado de Papá Noel</h3>
+          <p>Investigamos con usuarios y rediseñamos la experiencia para que chicos y adultos vivan un momento único en Navidad.</p>
+          <span class="ver">Ver caso →</span>
+        </div>
       </a>
     </section>
 
-    <section id="publicidad" class="grid" role="tabpanel" hidden>
-      <a class="card" href="https://www.behance.net/gallery/103591181/Coca-Cola-Summer" target="_blank" rel="noopener">
-        <img src="img/coca-cola-summer.webp" alt="Coca-Cola Summer" loading="lazy">
-        <h2>Coca-Cola Summer</h2><p>Coca-Cola · 2020</p>
+    <section class="seccion" id="publicidad">
+      <p class="etiqueta">Publicidad</p>
+      <h2>Publicidad</h2>
+      <p class="seccion-bajada">Campañas y acciones digitales para marcas.</p>
+      
+      <a class="caso" href="/casos/coca-cola-summer/">
+        <div class="caso-img"><img src="/img/coca-cola-summer.webp" alt="Coca-Cola Summer" loading="lazy"></div>
+        <div class="caso-texto">
+          <p class="meta">1/5 · Coca-Cola · 2020</p>
+          <h3>Coca-Cola Summer</h3>
+          <p>Campaña de verano para Coca-Cola.</p>
+          <span class="ver">Ver caso →</span>
+        </div>
       </a>
-      <a class="card" href="https://www.behance.net/gallery/92636983/Walmart-Pinta-Playa-2020" target="_blank" rel="noopener">
-        <img src="img/pinta-playa.webp" alt="Pinta Playa 2020" loading="lazy">
-        <h2>Pinta Playa 2020</h2><p>Walmart · 2020</p>
+      <a class="caso" href="/casos/pinta-playa/">
+        <div class="caso-img"><img src="/img/pinta-playa.webp" alt="Pinta Playa 2020" loading="lazy"></div>
+        <div class="caso-texto">
+          <p class="meta">2/5 · Walmart · 2020</p>
+          <h3>Pinta Playa 2020</h3>
+          <p>Campaña de verano para Walmart.</p>
+          <span class="ver">Ver caso →</span>
+        </div>
       </a>
-      <a class="card" href="https://www.behance.net/gallery/88918237/Story-Check-Cancer-de-mama" target="_blank" rel="noopener">
-        <img src="img/story-check.png" alt="Story Check" loading="lazy">
-        <h2>Story Check, una historia que salva vidas</h2><p>Walmart · 2019</p>
+      <a class="caso" href="/casos/story-check/">
+        <div class="caso-img"><img src="/img/story-check.png" alt="Story Check, una historia que salva vidas" loading="lazy"></div>
+        <div class="caso-texto">
+          <p class="meta">3/5 · Walmart · 2019</p>
+          <h3>Story Check, una historia que salva vidas</h3>
+          <p>Una acción en Instagram Stories para concientizar sobre el cáncer de mama.</p>
+          <span class="ver">Ver caso →</span>
+        </div>
       </a>
-      <a class="card" href="https://www.behance.net/gallery/77710749/Fleni-Accion-digital-ACVar-Digitas-Argentina" target="_blank" rel="noopener">
-        <img src="img/fleni.jpg" alt="Fleni #ACVar" loading="lazy">
-        <h2>Fleni #ACVar</h2><p>Digitas Argentina · 2019</p>
+      <a class="caso" href="/casos/fleni/">
+        <div class="caso-img"><img src="/img/fleni.jpg" alt="Fleni #ACVar" loading="lazy"></div>
+        <div class="caso-texto">
+          <p class="meta">4/5 · Fleni · Digitas · 2019</p>
+          <h3>Fleni #ACVar</h3>
+          <p>Acción digital para que más personas reconozcan los síntomas de un ACV.</p>
+          <span class="ver">Ver caso →</span>
+        </div>
       </a>
-      <a class="card" href="https://www.behance.net/gallery/77710379/Campana-Answer-Seguros-2019-Digitas-Argentina" target="_blank" rel="noopener">
-        <img src="img/answer.jpg" alt="Campaña Answer Seguros 2019" loading="lazy">
-        <h2>Campaña Answer Seguros 2019</h2><p>Digitas Argentina · 2019</p>
+      <a class="caso" href="/casos/answer/">
+        <div class="caso-img"><img src="/img/answer.jpg" alt="Campaña Answer Seguros 2019" loading="lazy"></div>
+        <div class="caso-texto">
+          <p class="meta">5/5 · Answer Seguros · Digitas · 2019</p>
+          <h3>Campaña Answer Seguros 2019</h3>
+          <p>Campaña publicitaria para Answer Seguros.</p>
+          <span class="ver">Ver caso →</span>
+        </div>
       </a>
+    </section>
+
+    <section class="seccion pm" id="pm">
+      <p class="etiqueta">PM</p>
+      <h2>Product Manager</h2>
+      <p class="seccion-bajada">Esta sección está en construcción. Muy pronto.</p>
     </section>
   </main>
 
-  <footer>© 2026 Kevin Marc Koppe</footer>
-
-  <script>
-    // Cambia de pestaña: muestra la sección elegida y oculta las demás.
-    document.querySelectorAll('[role="tab"]').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('[role="tab"]').forEach(t => t.setAttribute('aria-selected', t === tab));
-        document.querySelectorAll('[role="tabpanel"]').forEach(p => p.hidden = p.id !== tab.dataset.tab);
-      });
-    });
-  </script>
+  <footer id="contacto" class="contacto">
+    <h2>¿Charlamos?</h2>
+    <div class="contacto-links"><a href="https://www.behance.net/kevin25_mkb666" target="_blank" rel="noopener">Behance ↗</a></div>
+    <p class="copy">© 2026 Kevin Marc Koppe</p>
+  </footer>
 </body>
 </html>
