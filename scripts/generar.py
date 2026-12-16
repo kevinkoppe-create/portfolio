@@ -1,0 +1,229 @@
+"""Genera todas las páginas HTML del portfolio en español e inglés.
+
+Uso (desde la carpeta del repo):  python3 scripts/generar.py
+
+Los textos de cada proyecto están en scripts/proyectos.json y las imágenes
+y videos de cada caso en scripts/modulos.json. Para cambiar un texto, editá
+el JSON y volvé a correr este script.
+"""
+import json
+import os
+from html import escape
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PROYECTOS = json.load(open(os.path.join(RAIZ, "scripts", "proyectos.json"), encoding="utf-8"))
+MODULOS = json.load(open(os.path.join(RAIZ, "scripts", "modulos.json"), encoding="utf-8"))
+
+EMAIL = "kevinkoppe@gmail.com"
+LINKEDIN = "https://www.linkedin.com/in/kevin-koppe"
+
+T = {
+    "es": {
+        "lang": "es", "otro": "en", "otro_label": "EN", "base": "/",
+        "rol": "Content Designer &amp; IA Product Designer",
+        "hola": "Hola,<br>soy <span class=\"subrayado\">Kevin</span>",
+        "bajada": "Diseño productos digitales donde las palabras, los datos y la IA trabajan juntos para que las cosas difíciles se vuelvan simples.",
+        "disponible": "Disponible para nuevos desafíos",
+        "ubicacion": "Buenos Aires, Argentina",
+        "nav": ["Sobre mí", "Proyectos", "Contacto"],
+        "bloques": [("UX", "Producto y experiencia"), ("Publicidad", "Campañas y acciones"), ("PM", "Product Manager · Próximamente")],
+        "sobre_titulo": "Sobre mí",
+        "recorrido": "Mi recorrido",
+        "especialidad": "Me especializo en",
+        "skills": ["Content design", "UX writing", "Diseño de producto", "IA aplicada al diseño", "Research", "Sistemas de diseño", "Fintech"],
+        "ux_titulo": "Proyectos de UX", "ux_bajada": "Casos de producto, con decisiones, aprendizajes y resultados.",
+        "pub_titulo": "Publicidad", "pub_bajada": "Campañas y acciones digitales para marcas.",
+        "pm_titulo": "Product Manager", "pm_bajada": "Esta sección está en construcción. Muy pronto.",
+        "ver": "Ver caso", "volver": "Volver a proyectos", "siguiente": "Siguiente caso",
+        "contacto_titulo": "¿Charlamos?", "escribime": "Escribime", "linkedin": "LinkedIn",
+    },
+    "en": {
+        "lang": "en", "otro": "es", "otro_label": "ES", "base": "/en/",
+        "rol": "Content Designer &amp; AI Product Designer",
+        "hola": "Hi,<br>I'm <span class=\"subrayado\">Kevin</span>",
+        "bajada": "I design digital products where words, data and AI work together to make hard things simple.",
+        "disponible": "Open to new challenges",
+        "ubicacion": "Buenos Aires, Argentina",
+        "nav": ["About", "Work", "Contact"],
+        "bloques": [("UX", "Product & experience"), ("Advertising", "Campaigns & activations"), ("PM", "Product Manager · Coming soon")],
+        "sobre_titulo": "About me",
+        "recorrido": "Experience",
+        "especialidad": "I specialize in",
+        "skills": ["Content design", "UX writing", "Product design", "AI for design", "Research", "Design systems", "Fintech"],
+        "ux_titulo": "UX work", "ux_bajada": "Product case studies, with decisions, learnings and results.",
+        "pub_titulo": "Advertising", "pub_bajada": "Digital campaigns and activations for brands.",
+        "pm_titulo": "Product Manager", "pm_bajada": "This section is under construction. Coming soon.",
+        "ver": "View case", "volver": "Back to work", "siguiente": "Next case",
+        "contacto_titulo": "Let's talk", "escribime": "Email me", "linkedin": "LinkedIn",
+    },
+}
+
+# Recorrido: empresa y años. Revisar y completar.
+RECORRIDO = [
+    ("ueno bank", "2024 — 2026", "2024 — 2026"),
+    ("Naranja X", "2022", "2022"),
+    ("Digitas Argentina", "2019", "2019"),
+]
+
+
+def cabecera(t, titulo, ruta_otro_idioma):
+    return f"""<!DOCTYPE html>
+<html lang="{t['lang']}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{titulo}</title>
+  <meta name="description" content="Kevin Marc Koppe · {t['rol']}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="{t['base']}">Kevin Marc Koppe</a>
+    <nav>
+      <a href="{t['base']}#sobre-mi">{t['nav'][0]}</a>
+      <a href="{t['base']}#proyectos">{t['nav'][1]}</a>
+      <a href="{t['base']}#contacto">{t['nav'][2]}</a>
+      <a class="idioma" href="{ruta_otro_idioma}">{t['otro_label']}</a>
+    </nav>
+  </header>
+"""
+
+
+def pie(t):
+    links = []
+    if EMAIL:
+        links.append(f'<a href="mailto:{EMAIL}">{t["escribime"]} ↗</a>')
+    if LINKEDIN:
+        links.append(f'<a href="{LINKEDIN}" target="_blank" rel="noopener">{t["linkedin"]} ↗</a>')
+    links.append('<a href="https://www.behance.net/kevin25_mkb666" target="_blank" rel="noopener">Behance ↗</a>')
+    return f"""
+  <footer id="contacto" class="contacto">
+    <h2>{t['contacto_titulo']}</h2>
+    <div class="contacto-links">{''.join(links)}</div>
+    <p class="copy">© 2026 Kevin Marc Koppe</p>
+  </footer>
+</body>
+</html>
+"""
+
+
+def url_caso(t, slug):
+    return f"{t['base']}casos/{slug}/"
+
+
+def tarjeta(t, p, i, total):
+    return f"""
+      <a class="caso" href="{url_caso(t, p['slug'])}">
+        <div class="caso-img"><img src="/img/{p['cover']}" alt="{escape(p['titulo'][t['lang']])}" loading="lazy"></div>
+        <div class="caso-texto">
+          <p class="meta">{i}/{total} · {escape(p['cliente'])} · {p['anio']}</p>
+          <h3>{escape(p['titulo'][t['lang']])}</h3>
+          <p>{escape(p['resumen'][t['lang']])}</p>
+          <span class="ver">{t['ver']} →</span>
+        </div>
+      </a>"""
+
+
+def home(t):
+    b = t["bloques"]
+    ux = PROYECTOS["ux"]
+    pub = PROYECTOS["publicidad"]
+    recorrido = "".join(
+        f'<li><strong>{e}</strong><span>{a_es if t["lang"] == "es" else a_en}</span></li>' for e, a_es, a_en in RECORRIDO
+    )
+    skills = "".join(f"<li>{s}</li>" for s in t["skills"])
+    return cabecera(t, f"Kevin Marc Koppe · {t['rol']}", T[t["otro"]]["base"]) + f"""
+  <main>
+    <section class="hero">
+      <div>
+        <p class="chip"><span class="punto"></span>{t['disponible']} · {t['ubicacion']}</p>
+        <h1>{t['hola']}</h1>
+        <p class="rol">{t['rol']}</p>
+        <p class="bajada">{t['bajada']}</p>
+      </div>
+      <div class="foto"><img src="/img/kevin.webp" alt="Kevin Marc Koppe" width="800" height="800"></div>
+    </section>
+
+    <section class="bloques" id="proyectos">
+      <a class="bloque azul" href="#ux"><span class="grande">{b[0][0]}</span><span>{b[0][1]}</span></a>
+      <a class="bloque naranja" href="#publicidad"><span class="grande">{b[1][0]}</span><span>{b[1][1]}</span></a>
+      <a class="bloque negro" href="#pm"><span class="grande">{b[2][0]}</span><span>{b[2][1]}</span></a>
+    </section>
+
+    <section class="sobre" id="sobre-mi">
+      <h2>{t['sobre_titulo']}</h2>
+      <div class="sobre-grid">
+        <div class="panel"><p class="etiqueta">{t['recorrido']}</p><ul class="recorrido">{recorrido}</ul></div>
+        <div class="panel"><p class="etiqueta">{t['especialidad']}</p><ul class="pills">{skills}</ul></div>
+      </div>
+    </section>
+
+    <section class="seccion" id="ux">
+      <p class="etiqueta">UX</p>
+      <h2>{t['ux_titulo']}</h2>
+      <p class="seccion-bajada">{t['ux_bajada']}</p>
+      {''.join(tarjeta(t, p, i + 1, len(ux)) for i, p in enumerate(ux))}
+    </section>
+
+    <section class="seccion" id="publicidad">
+      <p class="etiqueta">{b[1][0]}</p>
+      <h2>{t['pub_titulo']}</h2>
+      <p class="seccion-bajada">{t['pub_bajada']}</p>
+      {''.join(tarjeta(t, p, i + 1, len(pub)) for i, p in enumerate(pub))}
+    </section>
+
+    <section class="seccion pm" id="pm">
+      <p class="etiqueta">PM</p>
+      <h2>{t['pm_titulo']}</h2>
+      <p class="seccion-bajada">{t['pm_bajada']}</p>
+    </section>
+  </main>
+""" + pie(t)
+
+
+def modulo(slug, m):
+    if m["t"] == "img":
+        return f'<img src="/casos/{slug}/{m["src"]}" alt="" loading="lazy">'
+    if m["t"] == "video":
+        return f'<video src="/casos/{slug}/{m["src"]}" autoplay loop muted playsinline></video>'
+    return f'<div class="embed"><iframe src="{escape(m["src"])}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>'
+
+
+def caso(t, p, siguiente, seccion):
+    lang = t["lang"]
+    cuerpo = "\n      ".join(modulo(p["slug"], m) for m in MODULOS[p["slug"]])
+    return cabecera(t, f"{escape(p['titulo'][lang])} · Kevin Marc Koppe", url_caso(T[t['otro']], p["slug"])) + f"""
+  <main class="caso-pagina">
+    <a class="volver" href="{t['base']}#{seccion}">← {t['volver']}</a>
+    <p class="meta">{escape(p['cliente'])} · {p['anio']}</p>
+    <h1>{escape(p['titulo'][lang])}</h1>
+    <p class="bajada">{escape(p['resumen'][lang])}</p>
+    <div class="modulos">
+      {cuerpo}
+    </div>
+    <a class="siguiente" href="{url_caso(t, siguiente['slug'])}">
+      <span>{t['siguiente']}</span>
+      <strong>{escape(siguiente['titulo'][lang])} →</strong>
+    </a>
+  </main>
+""" + pie(t)
+
+
+def escribir(ruta, html):
+    ruta = os.path.join(RAIZ, ruta)
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    with open(ruta, "w", encoding="utf-8") as f:
+        f.write(html)
+
+
+for t in T.values():
+    carpeta = "" if t["lang"] == "es" else "en/"
+    escribir(carpeta + "index.html", home(t))
+    for seccion, lista in (("ux", PROYECTOS["ux"]), ("publicidad", PROYECTOS["publicidad"])):
+        for i, p in enumerate(lista):
+            escribir(f"{carpeta}casos/{p['slug']}/index.html", caso(t, p, lista[(i + 1) % len(lista)], seccion))
+
+print("Listo: páginas generadas en español e inglés.")
