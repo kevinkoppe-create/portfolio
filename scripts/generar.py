@@ -26,7 +26,9 @@ T = {
         "ubicacion": "Buenos Aires, Argentina",
         "nav": ["Sobre mí", "Proyectos", "Contacto"],
         "bloques": [("UX", "Producto y experiencia"), ("Publicidad", "Campañas y acciones"), ("PM", "Product Manager · Próximamente")],
-        "sobre_titulo": "Sobre mí",
+        "sobre_etiqueta": "Sobre mí", "sobre_titulo": "Un poco de mi historia",
+        "sobre_bajada": "Empecé como redactor creativo en publicidad y luego mi curiosidad me terminó llevando a UX. En los últimos 6 años, diseñé experiencias digitales para acercar la tecnología a la vida de las personas. Lo que me mueve: volver simple lo complejo.",
+        "herramientas_titulo": "Trabajo con",
         "recorrido": "Mi recorrido",
         "especialidad": "Me especializo en",
         "skills": ["Content design", "UX writing", "Diseño de producto", "IA aplicada al diseño", "Research", "Sistemas de diseño", "Fintech"],
@@ -48,7 +50,9 @@ T = {
         "ubicacion": "Buenos Aires, Argentina",
         "nav": ["About", "Work", "Contact"],
         "bloques": [("UX", "Product & experience"), ("Advertising", "Campaigns & activations"), ("PM", "Product Manager · Coming soon")],
-        "sobre_titulo": "About me",
+        "sobre_etiqueta": "About me", "sobre_titulo": "A bit of my story",
+        "sobre_bajada": "I started out as a creative copywriter in advertising, and curiosity eventually led me to UX. Over the last 6 years I've designed digital experiences that bring technology closer to people's lives. What drives me: making complex things simple.",
+        "herramientas_titulo": "I work with",
         "recorrido": "Experience",
         "especialidad": "I specialize in",
         "skills": ["Content design", "UX writing", "Product design", "AI for design", "Research", "Design systems", "Fintech"],
@@ -70,6 +74,10 @@ RECORRIDO = [
     ("Naranja X", "2022", "2022"),
     ("Digitas Argentina", "2019", "2019"),
 ]
+
+
+# Herramientas: borrador, a confirmar con Kev.
+HERRAMIENTAS = ["Figma", "Claude Code", "GitHub", "Vercel"]
 
 
 # URL de cada categoría. Evitamos "publicidad" en la URL porque los bloqueadores
@@ -169,6 +177,7 @@ def home(t):
         f'<li><strong>{e}</strong><span>{a_es if t["lang"] == "es" else a_en}</span></li>' for e, a_es, a_en in RECORRIDO
     )
     skills = "".join(f"<li>{s}</li>" for s in t["skills"])
+    herramientas = "".join(f"<li>{h}</li>" for h in HERRAMIENTAS)
     return cabecera(t, f"Kevin Marc Koppe · {t['rol']}", T[t["otro"]]["base"]) + f"""
   <main>
     <section class="hero">
@@ -188,10 +197,13 @@ def home(t):
     </section>
 
     <section class="sobre" id="sobre-mi">
+      <p class="sobre-etiqueta">{t['sobre_etiqueta']}</p>
       <h2>{t['sobre_titulo']}</h2>
+      <p class="sobre-bajada">{t['sobre_bajada']}</p>
       <div class="sobre-grid">
         <div class="panel"><p class="etiqueta">{t['recorrido']}</p><ul class="recorrido">{recorrido}</ul></div>
         <div class="panel"><p class="etiqueta">{t['especialidad']}</p><ul class="pills">{skills}</ul></div>
+        <div class="panel"><p class="etiqueta">{t['herramientas_titulo']}</p><ul class="pills">{herramientas}</ul></div>
       </div>
     </section>
 
