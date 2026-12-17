@@ -20,9 +20,9 @@ LINKEDIN = "https://www.linkedin.com/in/kevin-koppe"
 T = {
     "es": {
         "lang": "es", "otro": "en", "otro_label": "EN", "base": "/",
-        "rol": "Content Designer &amp; IA Product Designer",
-        "hola": "Hola,<br>soy <span class=\"subrayado\">Kevin</span>",
-        "bajada": "Diseño productos digitales donde las palabras, los datos y la IA trabajan juntos para que las cosas difíciles se vuelvan simples.",
+        "rol": "Content &amp; IA Product Designer",
+        "hola": "Hola, soy <span class=\"subrayado\">Kevin</span>",
+        "bajada": "Diseño productos digitales de punta a punta, combinando IA, datos y la magia de las palabras para que lo complejo se vuelva simple.",
         "disponible": "Disponible para nuevos desafíos",
         "ubicacion": "Buenos Aires, Argentina",
         "nav": ["Sobre mí", "Proyectos", "Contacto"],
@@ -41,9 +41,9 @@ T = {
     },
     "en": {
         "lang": "en", "otro": "es", "otro_label": "ES", "base": "/en/",
-        "rol": "Content Designer &amp; AI Product Designer",
-        "hola": "Hi,<br>I'm <span class=\"subrayado\">Kevin</span>",
-        "bajada": "I design digital products where words, data and AI work together to make hard things simple.",
+        "rol": "Content &amp; AI Product Designer",
+        "hola": "Hi, I'm <span class=\"subrayado\">Kevin</span>",
+        "bajada": "I design digital products end to end, combining AI, data and the magic of words to make complex things simple.",
         "disponible": "Open to new challenges",
         "ubicacion": "Buenos Aires, Argentina",
         "nav": ["About", "Work", "Contact"],
@@ -157,10 +157,11 @@ def home(t):
   <main>
     <section class="hero">
       <div>
-        <p class="chip"><span class="punto"></span>{t['disponible']} · {t['ubicacion']}</p>
+        <p class="chip"><span class="punto"></span>{t['disponible']}</p>
         <h1>{t['hola']}</h1>
         <p class="rol">{t['rol']}</p>
         <p class="bajada">{t['bajada']}</p>
+        <p class="ubicacion">{t['ubicacion']}</p>
       </div>
       <div class="foto"><img src="/img/kevin.webp" alt="Kevin Marc Koppe" width="800" height="800"></div>
     </section>
