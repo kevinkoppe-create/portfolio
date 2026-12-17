@@ -28,6 +28,13 @@ T = {
         "bloques": [("UX", "Producto y experiencia"), ("Publicidad", "Campañas y acciones"), ("PM", "Product Manager · Próximamente")],
         "sobre_etiqueta": "Sobre mí", "sobre_titulo": "Un poco de mi historia",
         "sobre_bajada": "Arranqué como redactor creativo en publicidad, hasta que la curiosidad me llevó a UX. Hace 6 años que diseño experiencias digitales que acercan la tecnología a la vida de las personas. Lo que me mueve: volver simple lo complejo.",
+        "curio_etiqueta": "Curiosidades", "curio_titulo": "3 cosas que no cuento en LinkedIn",
+        "curio_bajada": "La vida no es solo trabajo. También hago cosas nada más que para divertirme.",
+        "curio": [
+            ("viaje", "Soy casi influencer", "Hago contenido sobre mis viajes en @IG: recomendaciones, anécdotas y un poco de humor."),
+            ("libro", "Leo mucho, de verdad", "Siempre tengo un libro conmigo: en la mesita de luz, en la mochila. Leo en todos lados, todo el tiempo."),
+            ("deporte", "Amo el deporte, en todas sus formas", "Juego al básquet, hago ciclismo y trekking, y cada tanto me suman a algún partido de pádel."),
+        ],
         "herramientas_titulo": "Mis herramientas",
         "recorrido": "Mi recorrido",
         "especialidad": "Mis especialidades",
@@ -52,6 +59,13 @@ T = {
         "bloques": [("UX", "Product & experience"), ("Advertising", "Campaigns & activations"), ("PM", "Product Manager · Coming soon")],
         "sobre_etiqueta": "About me", "sobre_titulo": "A bit of my story",
         "sobre_bajada": "I started out as a creative copywriter in advertising, until curiosity led me to UX. For the past 6 years I've been designing digital experiences that bring technology closer to people's lives. What drives me: making complex things simple.",
+        "curio_etiqueta": "Fun facts", "curio_titulo": "3 things I don't share on LinkedIn",
+        "curio_bajada": "Life isn't just work. I also do things purely for fun.",
+        "curio": [
+            ("viaje", "I'm almost an influencer", "I make content about my travels at @IG: tips, stories and a bit of humor."),
+            ("libro", "I read a lot. Really", "There's always a book with me: on my nightstand, in my backpack. I read everywhere, all the time."),
+            ("deporte", "I love sports, in every form", "I play basketball, go cycling and trekking, and every now and then I get pulled into a padel match."),
+        ],
         "herramientas_titulo": "My tools",
         "recorrido": "Experience",
         "especialidad": "My specialties",
@@ -77,6 +91,15 @@ RECORRIDO = [
     ("Digitas Argentina", "Creación de campañas publicitarias", "Advertising campaigns"),
 ]
 
+
+INSTAGRAM = "https://www.instagram.com/kev.de.viaje/"
+
+# Ilustraciones simples para las tarjetas de curiosidades.
+ICONOS_CURIO = {
+    "viaje": '<svg viewBox="0 0 120 80" aria-hidden="true"><path d="M14 38 L104 10 L74 70 L58 48 Z M58 48 L104 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M58 48 L56 66 L66 58" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>',
+    "libro": '<svg viewBox="0 0 120 80" aria-hidden="true"><path d="M60 22 Q40 10 16 14 V64 Q40 60 60 70 Q80 60 104 64 V14 Q80 10 60 22 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M60 22 V70" stroke="currentColor" stroke-width="5"/></svg>',
+    "deporte": '<svg viewBox="0 0 120 80" aria-hidden="true"><circle cx="60" cy="40" r="28" fill="none" stroke="currentColor" stroke-width="5"/><path d="M32 40 H88 M60 12 V68 M40 20 Q52 40 40 60 M80 20 Q68 40 80 60" fill="none" stroke="currentColor" stroke-width="4"/></svg>',
+}
 
 # Herramientas con las que trabajo.
 HERRAMIENTAS = ["Figma", "Claude Code", "GitHub", "Jira", "Confluence", "Google AI Studio", "NotebookLM"]
@@ -180,6 +203,13 @@ def home(t):
     )
     skills = "".join(f"<li>{s}</li>" for s in t["skills"])
     herramientas = "".join(f"<li>{h}</li>" for h in HERRAMIENTAS)
+    ig = f'<a href="{INSTAGRAM}" target="_blank" rel="noopener">@kev.de.viaje</a>'
+    colores = ["azul", "naranja", "negro"]
+    curio = "".join(
+        f'<article class="curio-card"><div class="curio-ilus {c}">{ICONOS_CURIO[k]}</div>'
+        f'<h3>{titulo}</h3><p>{texto.replace("@IG", ig)}</p></article>'
+        for (k, titulo, texto), c in zip(t["curio"], colores)
+    )
     return cabecera(t, f"Kevin Marc Koppe · {t['rol']}", T[t["otro"]]["base"]) + f"""
   <main>
     <section class="hero">
@@ -207,6 +237,13 @@ def home(t):
         <div class="panel"><p class="etiqueta">{t['especialidad']}</p><ul class="pills">{skills}</ul></div>
         <div class="panel"><p class="etiqueta">{t['herramientas_titulo']}</p><ul class="pills">{herramientas}</ul></div>
       </div>
+    </section>
+
+    <section class="curiosidades" id="curiosidades">
+      <p class="sobre-etiqueta">{t['curio_etiqueta']}</p>
+      <h2>{t['curio_titulo']}</h2>
+      <p class="sobre-bajada">{t['curio_bajada']}</p>
+      <div class="curio-grid">{curio}</div>
     </section>
 
   </main>
