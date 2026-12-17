@@ -279,7 +279,8 @@ def modulo(slug, m, lang="es"):
     if m["t"] == "grupo":
         # Etapa de una campaña: encabezado, copy y sus videos lado a lado.
         videos = "".join(modulo(slug, i, lang) for i in m["items"])
-        return (f'<section class="etapa"><div class="etapa-cabeza"><h2>{escape(m["titulo"][lang])}</h2>'
+        etapa = ("Etapa" if lang == "es" else "Stage") + f' {m["n"]}'
+        return (f'<section class="etapa"><div class="etapa-cabeza"><p class="etiqueta">{etapa}</p><h2>{escape(m["titulo"][lang])}</h2>'
                 f'<p>{escape(m["copy"][lang])}</p></div><div class="etapa-videos">{videos}</div></section>')
     if m["t"] == "img":
         return f'<img src="/casos/{slug}/{m["src"]}" alt="" loading="lazy">'
