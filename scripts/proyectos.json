@@ -159,15 +159,31 @@
     {
       "slug": "answer",
       "cover": "answer.webp",
-      "cliente": "Answer Seguros · Digitas",
-      "anio": "2019",
+      "cliente": "Answer Seguros · Digitas Argentina",
+      "anio": "",
       "titulo": {
-        "es": "Campaña Answer Seguros 2019",
-        "en": "Answer Seguros 2019 campaign"
+        "es": "Campaña digital para seguro de auto",
+        "en": "Digital campaign for car insurance"
       },
       "resumen": {
-        "es": "Campaña publicitaria para Answer Seguros.",
-        "en": "Advertising campaign for Answer Seguros."
+        "es": "Las campañas tenían como objetivo que más personas contraten su seguro de auto y empezar a traccionar la contratación online.",
+        "en": "The campaigns aimed to get more people to take out car insurance and to kickstart online sign-ups."
+      },
+      "idea": {
+        "es": "Bajo el concepto “No des más vueltas”, cada pieza muestra un objeto que gira sin parar dentro o cerca del auto: la bailarina hawaiana del tablero, los números del surtidor de nafta y el móvil de bebé. Así, unimos esa imagen con una pregunta sobre el seguro.",
+        "en": "Under the line “Stop going round in circles”, each piece shows an object that keeps spinning in or around the car: the hula dancer on the dashboard, the numbers on the fuel pump and a baby mobile. We paired that image with a question about your insurance."
+      },
+      "ejecucion": {
+        "es": "Tres videos cortos para redes, cada uno con un beneficio: la cobertura Clima con daños por granizo, 50% off en las primeras 3 cuotas contratando online y la mejor opción para tu SUV. Todos cierran invitando a entrar y comparar en answerseguros.com.ar.",
+        "en": "Three short videos for social media, each with one benefit: Weather coverage including hail damage, 50% off the first 3 payments when buying online, and the best option for your SUV. All of them close by inviting people to visit and compare at answerseguros.com.ar."
+      },
+      "objetivo": {
+        "es": "Que más personas coticen y contraten su seguro de auto online con Answer Seguros, sin darle más vueltas.",
+        "en": "Get more people to quote and buy their car insurance online with Answer Seguros, without thinking twice."
+      },
+      "rol": {
+        "es": "Redactor creativo: desarrollé el concepto de la campaña y los copies de los videos.",
+        "en": "Creative copywriter: I developed the campaign concept and the video copy."
       },
       "tarjeta": {
         "marca": "Answer Seguros",
