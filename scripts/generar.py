@@ -279,9 +279,12 @@ def modulo(slug, m, lang="es"):
     if m["t"] == "grupo":
         # Etapa de una campaña: encabezado, copy y sus videos lado a lado.
         videos = "".join(modulo(slug, i, lang) for i in m["items"])
-        etapa = ("Etapa" if lang == "es" else "Stage") + f' {m["n"]}'
+        # Etiqueta: "Etapa N" para campañas por etapas, o un texto propio (ej. "Stories").
+        etapa = m["etiqueta"][lang] if m.get("etiqueta") else ("Etapa" if lang == "es" else "Stage") + f' {m["n"]}'
+        # Con "cols", las piezas van en una grilla de columnas iguales (imágenes y animaciones).
+        clase = f'etapa-videos grilla-{m["cols"]}' if m.get("cols") else "etapa-videos"
         return (f'<section class="etapa"><div class="etapa-cabeza"><p class="etiqueta">{etapa}</p><h2>{escape(m["titulo"][lang])}</h2>'
-                f'<p>{escape(m["copy"][lang])}</p></div><div class="etapa-videos">{videos}</div></section>')
+                f'<p>{escape(m["copy"][lang])}</p></div><div class="{clase}">{videos}</div></section>')
     if m["t"] == "img":
         return f'<img src="/casos/{slug}/{m["src"]}" alt="" loading="lazy">'
     if m["t"] == "clip":

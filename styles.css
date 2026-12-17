@@ -227,3 +227,13 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
   .etapa-videos .marco-video { height: auto; width: 100%; }
   .etapa-videos .marco-video.vertical { max-width: 240px; }
 }
+.marco-video.retrato { aspect-ratio: 4 / 5; }
+/* Grilla de piezas dentro de un grupo (posteos, stories animadas) */
+.etapa-videos.grilla-2, .etapa-videos.grilla-3 { display: grid; gap: 16px; align-items: start; }
+.etapa-videos.grilla-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.etapa-videos.grilla-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.etapa-videos img, .etapa-videos video { width: 100%; border-radius: 16px; display: block; }
+.etapa-videos[class*="grilla-"] .marco-video { height: auto; width: 100%; }
+@media (max-width: 760px) {
+  .etapa-videos.grilla-2, .etapa-videos.grilla-3 { grid-template-columns: 1fr; }
+}

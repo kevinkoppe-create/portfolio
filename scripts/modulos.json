@@ -632,100 +632,165 @@
  ],
  "coca-cola-summer": [
   {
-   "t": "img",
-   "src": "img/01.webp"
+   "t": "grupo",
+   "etiqueta": {
+    "es": "Videos",
+    "en": "Videos"
+   },
+   "titulo": {
+    "es": "Spots para redes",
+    "en": "Social spots"
+   },
+   "copy": {
+    "es": "“Estemos despiertos”",
+    "en": "“Let’s stay awake”"
+   },
+   "items": [
+    {
+     "t": "embed",
+     "src": "https://player.vimeo.com/video/454208894",
+     "formato": "retrato"
+    },
+    {
+     "t": "embed",
+     "src": "https://player.vimeo.com/video/454209021",
+     "formato": "retrato"
+    },
+    {
+     "t": "embed",
+     "src": "https://player.vimeo.com/video/454208980",
+     "formato": "retrato"
+    }
+   ],
+   "cols": 3
   },
   {
-   "t": "img",
-   "src": "img/02.webp"
+   "t": "grupo",
+   "etiqueta": {
+    "es": "Posteos",
+    "en": "Posts"
+   },
+   "titulo": {
+    "es": "Ciudad",
+    "en": "City"
+   },
+   "copy": {
+    "es": "“Despiertos para que el día dure más de 24 hs”",
+    "en": "“Awake to make the day last more than 24 hours”"
+   },
+   "cols": 2,
+   "items": [
+    {
+     "t": "img",
+     "src": "img/02.webp"
+    },
+    {
+     "t": "img",
+     "src": "img/05.webp"
+    },
+    {
+     "t": "img",
+     "src": "img/08.webp"
+    },
+    {
+     "t": "img",
+     "src": "img/11.webp"
+    }
+   ]
   },
   {
-   "t": "video",
-   "src": "img/03.mp4"
+   "t": "grupo",
+   "etiqueta": {
+    "es": "Stories",
+    "en": "Stories"
+   },
+   "titulo": {
+    "es": "Ciudad",
+    "en": "City"
+   },
+   "copy": {
+    "es": "“Despiertos para pasarla bien siempre”",
+    "en": "“Awake to always have a good time”"
+   },
+   "cols": 3,
+   "items": [
+    {
+     "t": "video",
+     "src": "img/03.mp4"
+    },
+    {
+     "t": "video",
+     "src": "img/06.mp4"
+    },
+    {
+     "t": "video",
+     "src": "img/09.mp4"
+    }
+   ]
   },
   {
-   "t": "img",
-   "src": "img/04.webp"
+   "t": "grupo",
+   "etiqueta": {
+    "es": "Posteos",
+    "en": "Posts"
+   },
+   "titulo": {
+    "es": "Punto turístico",
+    "en": "Tourist spot"
+   },
+   "copy": {
+    "es": "“Despiertos para vivir nuevas experiencias”",
+    "en": "“Awake to live new experiences”"
+   },
+   "cols": 2,
+   "items": [
+    {
+     "t": "img",
+     "src": "img/12.webp"
+    },
+    {
+     "t": "img",
+     "src": "img/15.webp"
+    },
+    {
+     "t": "img",
+     "src": "img/18.webp"
+    },
+    {
+     "t": "img",
+     "src": "img/20.webp"
+    }
+   ]
   },
   {
-   "t": "img",
-   "src": "img/05.webp"
-  },
-  {
-   "t": "video",
-   "src": "img/06.mp4"
-  },
-  {
-   "t": "img",
-   "src": "img/07.webp"
-  },
-  {
-   "t": "img",
-   "src": "img/08.webp"
-  },
-  {
-   "t": "video",
-   "src": "img/09.mp4"
-  },
-  {
-   "t": "img",
-   "src": "img/10.webp"
-  },
-  {
-   "t": "img",
-   "src": "img/11.webp"
-  },
-  {
-   "t": "img",
-   "src": "img/12.webp"
-  },
-  {
-   "t": "video",
-   "src": "img/13.mp4"
-  },
-  {
-   "t": "img",
-   "src": "img/14.webp"
-  },
-  {
-   "t": "img",
-   "src": "img/15.webp"
-  },
-  {
-   "t": "video",
-   "src": "img/16.mp4"
-  },
-  {
-   "t": "img",
-   "src": "img/17.webp"
-  },
-  {
-   "t": "img",
-   "src": "img/18.webp"
-  },
-  {
-   "t": "video",
-   "src": "img/19.mp4"
-  },
-  {
-   "t": "img",
-   "src": "img/20.webp"
-  },
-  {
-   "t": "img",
-   "src": "img/21.webp"
-  },
-  {
-   "t": "embed",
-   "src": "https://player.vimeo.com/video/454209021"
-  },
-  {
-   "t": "embed",
-   "src": "https://player.vimeo.com/video/454208980"
-  },
-  {
-   "t": "embed",
-   "src": "https://player.vimeo.com/video/454208894"
+   "t": "grupo",
+   "etiqueta": {
+    "es": "Stories",
+    "en": "Stories"
+   },
+   "titulo": {
+    "es": "Punto turístico",
+    "en": "Tourist spot"
+   },
+   "copy": {
+    "es": "“Despiertos para que cada día sea carnaval”",
+    "en": "“Awake to make every day carnival”"
+   },
+   "cols": 3,
+   "items": [
+    {
+     "t": "video",
+     "src": "img/13.mp4"
+    },
+    {
+     "t": "video",
+     "src": "img/16.mp4"
+    },
+    {
+     "t": "video",
+     "src": "img/19.mp4"
+    }
+   ]
   }
  ]
 }

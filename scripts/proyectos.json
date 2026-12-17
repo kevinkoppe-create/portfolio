@@ -117,15 +117,31 @@
     {
       "slug": "coca-cola-summer",
       "cover": "coca-cola-summer.webp",
-      "cliente": "Coca-Cola",
-      "anio": "2020",
+      "cliente": "Coca-Cola · Digitas Argentina",
+      "anio": "",
       "titulo": {
-        "es": "Coca-Cola Summer",
-        "en": "Coca-Cola Summer"
+        "es": "Estemos despiertos",
+        "en": "Estemos despiertos"
       },
       "resumen": {
-        "es": "Campaña de verano para Coca-Cola.",
-        "en": "Summer campaign for Coca-Cola."
+        "es": "Campaña en redes para el verano 2020: contenido que cambia según el lugar, el clima y la hora.",
+        "en": "A social media campaign for summer 2020: content that changes with the place, the weather and the time of day."
+      },
+      "idea": {
+        "es": "Bajamos a redes la plataforma de verano “Estemos despiertos” con piezas que se adaptan al contexto de cada persona: dónde está (ciudad o punto turístico), cómo está el clima (calor, nublado o lluvia) y el momento del día (AM o PM).",
+        "en": "We brought the “Estemos despiertos” (Let’s stay awake) summer platform to social media with pieces that adapt to each person’s context: where they are (city or tourist spot), the weather (hot, cloudy or rainy) and the time of day (AM or PM)."
+      },
+      "ejecucion": {
+        "es": "Posteos para el feed armados para cada combinación de lugar, clima y horario, stories animadas y tres videos para redes. Cada pieza completa la frase “Despiertos para…”.",
+        "en": "Feed posts built for each combination of place, weather and time, animated stories and three social videos. Every piece completes the line “Awake to…”."
+      },
+      "objetivo": {
+        "es": "Que Coca-Cola acompañe cada momento del verano con un mensaje que tenga sentido para el lugar, el clima y la hora en que está cada persona.",
+        "en": "Make Coca-Cola part of every summer moment with a message that fits the place, the weather and the time each person is in."
+      },
+      "rol": {
+        "es": "Redactor creativo: escribí los copies de los posteos, las stories y los videos.",
+        "en": "Creative copywriter: I wrote the copy for the posts, stories and videos."
       },
       "tarjeta": {
         "marca": "Coca-Cola",
