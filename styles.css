@@ -192,10 +192,16 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
 .historia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 48px; }
 .historia-item { background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); padding: 24px; }
 .historia-item p:last-child { margin: 0; }
+.resultados { background: var(--negro); color: var(--blanco); border-radius: var(--radio); padding: 32px; margin: -32px 0 48px; }
+.resultados .etiqueta { color: rgba(255,253,249,.6); }
+.resultados p:last-child { margin: 0; font-size: 1.2rem; }
+.metricas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.metrica strong { display: block; font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1; color: var(--naranja); margin-bottom: 8px; letter-spacing: -.02em; }
+.metrica span { color: rgba(255,253,249,.8); }
 .modulos video[controls] { background: #000; }
 
 @media (max-width: 760px) {
-  .grilla, .grilla.tres, .historia { grid-template-columns: 1fr; }
+  .grilla, .grilla.tres, .historia, .metricas { grid-template-columns: 1fr; }
 }
 
 /* ---------- Páginas de categoría ---------- */
