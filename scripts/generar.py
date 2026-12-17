@@ -40,7 +40,7 @@ T = {
         "especialidad": "Mis especialidades",
         "skills": ["Diseño de producto", "Prototipado", "Storytelling", "Content System", "Voz y tono", "Principios de diseño", "Agentes IA", "Estrategia de producto"],
         "ux_titulo": "Proyectos de UX", "ux_bajada": "Casos de producto, con decisiones, aprendizajes y resultados.",
-        "pub_titulo": "Publicidad", "pub_bajada": "Campañas y acciones digitales para marcas.",
+        "pub_titulo": "Campañas y acciones digitales", "pub_bajada": "Algo de lo que hice en mi etapa de redactor creativo.",
         "pm_titulo": "Product Manager", "pm_bajada": "Esta sección está en construcción. Muy pronto.",
         "historia": [("desafio", "El desafío"), ("idea", "La idea"), ("resultados", "Resultados"), ("rol", "Mi rol")],
         "inicio": "Volver al inicio",
@@ -71,7 +71,7 @@ T = {
         "especialidad": "My specialties",
         "skills": ["Product design", "Prototyping", "Storytelling", "Content System", "Voice and tone", "Design principles", "AI agents", "Product strategy"],
         "ux_titulo": "UX work", "ux_bajada": "Product case studies, with decisions, learnings and results.",
-        "pub_titulo": "Advertising", "pub_bajada": "Digital campaigns and activations for brands.",
+        "pub_titulo": "Digital campaigns and activations", "pub_bajada": "Some of what I did back in my creative copywriter days.",
         "pm_titulo": "Product Manager", "pm_bajada": "This section is under construction. Coming soon.",
         "historia": [("desafio", "The challenge"), ("idea", "The idea"), ("resultados", "Results"), ("rol", "My role")],
         "inicio": "Back to home",
@@ -189,8 +189,8 @@ def tarjeta_chica(t, p):
     return f"""
       <a class="mini" href="{url_caso(t, p['slug'])}">
         <div class="caso-img"><img src="/img/{p['cover']}" alt="{escape(p['titulo'][t['lang']])}" loading="lazy"></div>
-        <p class="meta">{escape(p['cliente'])} · {p['anio']}</p>
-        <h3>{escape(p['titulo'][t['lang']])}</h3>
+        <p class="meta">{escape(p['tarjeta']['marca'])}</p>
+        <h3>{escape(p['tarjeta']['titulo'][t['lang']])}</h3>
       </a>"""
 
 
@@ -258,7 +258,7 @@ def categoria(t, seccion):
         cuerpo = "".join(tarjeta(t, p, i + 1, len(lista)) for i, p in enumerate(lista))
     else:
         etiqueta, titulo, bajada = t["bloques"][1][0], t["pub_titulo"], t["pub_bajada"]
-        cuerpo = f'<div class="grilla">{"".join(tarjeta_chica(t, p) for p in lista)}</div>'
+        cuerpo = f'<div class="grilla tres">{"".join(tarjeta_chica(t, p) for p in lista)}</div>'
     return cabecera(t, f"{titulo} · Kevin Marc Koppe", f"{T[t['otro']]['base']}{RUTA[seccion]}/") + f"""
   <main class="seccion categoria">
     <a class="volver" href="{t['base']}#proyectos">← {t['inicio']}</a>
