@@ -81,17 +81,23 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
 .negro { background: var(--negro); }
 
 /* ---------- Sobre mí ---------- */
-.sobre { padding-bottom: 96px; }
+.sobre { padding-bottom: 96px; scroll-margin-top: 90px; }
+.sobre-etiqueta { text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; font-weight: 700; color: var(--acento); margin: 0 0 12px; }
 .sobre h2, .seccion h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); margin: 0 0 24px; }
-.sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sobre-bajada { font-size: 1.2rem; line-height: 1.6; color: var(--gris); max-width: 62ch; margin: 0 0 40px; }
+.sobre-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .panel { background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); padding: 28px; }
-.etiqueta { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 700; color: var(--gris); margin: 0 0 16px; }
+.etiqueta { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 700; color: var(--gris); margin: 0 0 20px; }
 .recorrido { list-style: none; padding: 0; margin: 0; }
-.recorrido li { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--borde); }
-.recorrido li:last-child { border-bottom: 0; }
+.recorrido li { position: relative; padding: 0 0 24px 28px; display: flex; flex-direction: column; gap: 2px; }
+.recorrido li:last-child { padding-bottom: 0; }
+.recorrido li::before { content: ""; position: absolute; left: 0; top: 5px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--acento); background: var(--blanco); }
+.recorrido li:first-child::before { background: var(--acento); }
+.recorrido li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 21px; bottom: 2px; width: 2px; background: var(--borde); }
+.recorrido strong { font-size: 1.1rem; }
 .recorrido span { color: var(--gris); }
 .pills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.pills li { border: 1px solid var(--borde); border-radius: 999px; padding: 6px 14px; font-size: .95rem; }
+.pills li { border: 1px solid var(--borde); border-radius: 999px; padding: 8px 16px; font-size: .95rem; }
 
 /* ---------- Secciones de proyectos ---------- */
 .seccion { padding-bottom: 96px; scroll-margin-top: 90px; }

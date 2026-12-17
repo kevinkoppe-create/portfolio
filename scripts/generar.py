@@ -26,10 +26,12 @@ T = {
         "ubicacion": "Buenos Aires, Argentina",
         "nav": ["Sobre mí", "Proyectos", "Contacto"],
         "bloques": [("UX", "Producto y experiencia"), ("Publicidad", "Campañas y acciones"), ("PM", "Product Manager · Próximamente")],
-        "sobre_titulo": "Sobre mí",
+        "sobre_etiqueta": "Sobre mí", "sobre_titulo": "Un poco de mi historia",
+        "sobre_bajada": "Empecé como redactor creativo en publicidad y luego mi curiosidad me terminó llevando a UX. En los últimos 6 años, diseñé experiencias digitales para acercar la tecnología a la vida de las personas. Lo que me mueve: volver simple lo complejo.",
+        "herramientas_titulo": "Mis herramientas",
         "recorrido": "Mi recorrido",
-        "especialidad": "Me especializo en",
-        "skills": ["Content design", "UX writing", "Diseño de producto", "IA aplicada al diseño", "Research", "Sistemas de diseño", "Fintech"],
+        "especialidad": "Mis especialidades",
+        "skills": ["Diseño de producto", "Prototipado", "Storytelling", "Content System", "Voz y tono", "Principios de diseño", "Agentes IA", "Estrategia de producto"],
         "ux_titulo": "Proyectos de UX", "ux_bajada": "Casos de producto, con decisiones, aprendizajes y resultados.",
         "pub_titulo": "Publicidad", "pub_bajada": "Campañas y acciones digitales para marcas.",
         "pm_titulo": "Product Manager", "pm_bajada": "Esta sección está en construcción. Muy pronto.",
@@ -48,10 +50,12 @@ T = {
         "ubicacion": "Buenos Aires, Argentina",
         "nav": ["About", "Work", "Contact"],
         "bloques": [("UX", "Product & experience"), ("Advertising", "Campaigns & activations"), ("PM", "Product Manager · Coming soon")],
-        "sobre_titulo": "About me",
+        "sobre_etiqueta": "About me", "sobre_titulo": "A bit of my story",
+        "sobre_bajada": "I started out as a creative copywriter in advertising, and curiosity eventually led me to UX. Over the last 6 years I've designed digital experiences that bring technology closer to people's lives. What drives me: making complex things simple.",
+        "herramientas_titulo": "My tools",
         "recorrido": "Experience",
-        "especialidad": "I specialize in",
-        "skills": ["Content design", "UX writing", "Product design", "AI for design", "Research", "Design systems", "Fintech"],
+        "especialidad": "My specialties",
+        "skills": ["Product design", "Prototyping", "Storytelling", "Content System", "Voice and tone", "Design principles", "AI agents", "Product strategy"],
         "ux_titulo": "UX work", "ux_bajada": "Product case studies, with decisions, learnings and results.",
         "pub_titulo": "Advertising", "pub_bajada": "Digital campaigns and activations for brands.",
         "pm_titulo": "Product Manager", "pm_bajada": "This section is under construction. Coming soon.",
@@ -64,12 +68,18 @@ T = {
     },
 }
 
-# Recorrido: empresa y años. Revisar y completar.
+# Recorrido: empresa y qué hice ahí (es, en).
 RECORRIDO = [
-    ("ueno bank", "2024 — 2026", "2024 — 2026"),
-    ("Naranja X", "2022", "2022"),
-    ("Digitas Argentina", "2019", "2019"),
+    ("ueno bank", "Inversiones, cripto e impuestos", "Investments, crypto and taxes"),
+    ("Adidas", "Experiencia en tienda", "In-store experience"),
+    ("Naranja X", "Cuenta, tarjetas y seguros", "Account, cards and insurance"),
+    ("Santander Tecnología", "Tarjeta, backoffice", "Cards, back office"),
+    ("Digitas Argentina", "Creación de campañas publicitarias", "Advertising campaigns"),
 ]
+
+
+# Herramientas con las que trabajo.
+HERRAMIENTAS = ["Figma", "Claude Code", "GitHub", "Jira", "Confluence", "Google AI Studio", "NotebookLM"]
 
 
 # URL de cada categoría. Evitamos "publicidad" en la URL porque los bloqueadores
@@ -169,6 +179,7 @@ def home(t):
         f'<li><strong>{e}</strong><span>{a_es if t["lang"] == "es" else a_en}</span></li>' for e, a_es, a_en in RECORRIDO
     )
     skills = "".join(f"<li>{s}</li>" for s in t["skills"])
+    herramientas = "".join(f"<li>{h}</li>" for h in HERRAMIENTAS)
     return cabecera(t, f"Kevin Marc Koppe · {t['rol']}", T[t["otro"]]["base"]) + f"""
   <main>
     <section class="hero">
@@ -188,10 +199,13 @@ def home(t):
     </section>
 
     <section class="sobre" id="sobre-mi">
+      <p class="sobre-etiqueta">{t['sobre_etiqueta']}</p>
       <h2>{t['sobre_titulo']}</h2>
+      <p class="sobre-bajada">{t['sobre_bajada']}</p>
       <div class="sobre-grid">
         <div class="panel"><p class="etiqueta">{t['recorrido']}</p><ul class="recorrido">{recorrido}</ul></div>
         <div class="panel"><p class="etiqueta">{t['especialidad']}</p><ul class="pills">{skills}</ul></div>
+        <div class="panel"><p class="etiqueta">{t['herramientas_titulo']}</p><ul class="pills">{herramientas}</ul></div>
       </div>
     </section>
 
