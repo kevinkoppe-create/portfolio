@@ -23,7 +23,6 @@ T = {
         "rol": "Content &amp; IA Product Designer",
         "hola": "Hola, soy <span class=\"subrayado\">Kevin</span>",
         "bajada": "Diseño productos digitales de punta a punta, combinando IA, datos y la magia de las palabras para que lo complejo se vuelva simple.",
-        "disponible": "Disponible para nuevos desafíos",
         "ubicacion": "Buenos Aires, Argentina",
         "nav": ["Sobre mí", "Proyectos", "Contacto"],
         "bloques": [("UX", "Producto y experiencia"), ("Publicidad", "Campañas y acciones"), ("PM", "Product Manager · Próximamente")],
@@ -37,14 +36,15 @@ T = {
         "historia": [("desafio", "El desafío"), ("idea", "La idea"), ("resultados", "Resultados"), ("rol", "Mi rol")],
         "inicio": "Volver al inicio",
         "ver": "Ver caso", "volver": "Volver a proyectos", "siguiente": "Siguiente caso",
-        "contacto_titulo": "¿Charlamos?", "escribime": "Escribime", "linkedin": "LinkedIn",
+        "contacto_etiqueta": "Contacto", "contacto_titulo": "¿Charlamos un rato?",
+        "contacto_bajada": "Si creés que puedo sumar valor en tu equipo o proyecto, escribime así nos conocemos.",
+        "linkedin": "LinkedIn", "construido": "Construido por mí con",
     },
     "en": {
         "lang": "en", "otro": "es", "otro_label": "ES", "base": "/en/",
         "rol": "Content &amp; AI Product Designer",
         "hola": "Hi, I'm <span class=\"subrayado\">Kevin</span>",
         "bajada": "I design digital products end to end, combining AI, data and the magic of words to make complex things simple.",
-        "disponible": "Open to new challenges",
         "ubicacion": "Buenos Aires, Argentina",
         "nav": ["About", "Work", "Contact"],
         "bloques": [("UX", "Product & experience"), ("Advertising", "Campaigns & activations"), ("PM", "Product Manager · Coming soon")],
@@ -58,7 +58,9 @@ T = {
         "historia": [("desafio", "The challenge"), ("idea", "The idea"), ("resultados", "Results"), ("rol", "My role")],
         "inicio": "Back to home",
         "ver": "View case", "volver": "Back to work", "siguiente": "Next case",
-        "contacto_titulo": "Let's talk", "escribime": "Email me", "linkedin": "LinkedIn",
+        "contacto_etiqueta": "Contact", "contacto_titulo": "Shall we chat?",
+        "contacto_bajada": "If you think I can add value to your team or project, drop me a line and let's meet.",
+        "linkedin": "LinkedIn", "construido": "Built by me with",
     },
 }
 
@@ -101,18 +103,32 @@ def cabecera(t, titulo, ruta_otro_idioma):
 """
 
 
+ICONO_GITHUB = '<svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>'
+ICONO_VERCEL = '<svg aria-hidden="true" viewBox="0 0 16 14" width="14" height="12"><path fill="currentColor" d="M8 0l8 14H0z"/></svg>'
+
+
 def pie(t):
-    links = []
+    botones = []
     if EMAIL:
-        links.append(f'<a href="mailto:{EMAIL}">{t["escribime"]} ↗</a>')
+        botones.append(f'<a class="cta principal" href="mailto:{EMAIL}">{EMAIL}</a>')
     if LINKEDIN:
-        links.append(f'<a href="{LINKEDIN}" target="_blank" rel="noopener">{t["linkedin"]} ↗</a>')
-    links.append('<a href="https://www.behance.net/kevin25_mkb666" target="_blank" rel="noopener">Behance ↗</a>')
+        botones.append(f'<a class="cta" href="{LINKEDIN}" target="_blank" rel="noopener">{t["linkedin"]} ↗</a>')
     return f"""
   <footer id="contacto" class="contacto">
-    <h2>{t['contacto_titulo']}</h2>
-    <div class="contacto-links">{''.join(links)}</div>
-    <p class="copy">© 2026 Kevin Marc Koppe</p>
+    <div class="contacto-cuerpo">
+      <p class="contacto-etiqueta">{t['contacto_etiqueta']}</p>
+      <h2>{t['contacto_titulo']}</h2>
+      <p class="contacto-bajada">{t['contacto_bajada']}</p>
+      <div class="contacto-links">{''.join(botones)}</div>
+    </div>
+    <div class="pie-final">
+      <p>© 2026 Kevin Marc Koppe</p>
+      <p class="hecho">{t['construido']}
+        <a href="https://claude.com/claude-code" target="_blank" rel="noopener"><span aria-hidden="true">✳</span> Claude Code</a>
+        <a href="https://github.com/kevinkoppe-create/portfolio" target="_blank" rel="noopener">{ICONO_GITHUB} GitHub</a>
+        <a href="https://vercel.com" target="_blank" rel="noopener">{ICONO_VERCEL} Vercel</a>
+      </p>
+    </div>
   </footer>
 </body>
 </html>
@@ -157,7 +173,6 @@ def home(t):
   <main>
     <section class="hero">
       <div>
-        <p class="chip"><span class="punto"></span>{t['disponible']}</p>
         <h1>{t['hola']}</h1>
         <p class="rol">{t['rol']}</p>
         <p class="bajada">{t['bajada']}</p>

@@ -123,11 +123,21 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
 .siguiente strong { font-size: 1.6rem; }
 
 /* ---------- Contacto ---------- */
-.contacto { background: var(--negro); color: var(--blanco); padding: 80px 24px 32px; text-align: center; }
-.contacto h2 { font-size: clamp(2.4rem, 6vw, 4rem); margin: 0 0 24px; }
-.contacto-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; font-size: 1.2rem; font-weight: 600; }
-.contacto-links a { text-decoration: none; border-bottom: 2px solid var(--acento); }
-.copy { opacity: .5; margin-top: 64px; font-size: .85rem; }
+.contacto { background: var(--negro); color: var(--blanco); padding: 96px 24px 32px; }
+.contacto-cuerpo { max-width: 1100px; margin: 0 auto; }
+.contacto-etiqueta { text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; font-weight: 700; opacity: .6; margin: 0 0 16px; }
+.contacto h2 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.02; margin: 0 0 24px; letter-spacing: -.02em; }
+.contacto-bajada { font-size: 1.25rem; line-height: 1.5; max-width: 34ch; opacity: .8; margin: 0 0 40px; }
+.contacto-links { display: flex; flex-wrap: wrap; gap: 14px; }
+.cta { display: inline-block; padding: 16px 28px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.35); color: var(--blanco); text-decoration: none; font-weight: 600; font-size: 1.05rem; transition: transform .2s ease, background .2s ease; }
+.cta:hover { transform: translateY(-2px); background: rgba(255,255,255,.08); }
+.cta.principal { background: var(--blanco); color: var(--negro); border-color: var(--blanco); }
+.cta.principal:hover { background: var(--blanco); }
+.pie-final { max-width: 1100px; margin: 80px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.15); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; font-size: .9rem; }
+.pie-final p { margin: 0; color: rgba(255,253,249,.65); }
+.hecho { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.hecho a { display: inline-flex; align-items: center; gap: 6px; color: var(--blanco); text-decoration: none; font-weight: 600; }
+.hecho a:hover { text-decoration: underline; }
 
 /* ---------- Celular ---------- */
 @media (max-width: 760px) {
