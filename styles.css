@@ -60,9 +60,12 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
 .foto { max-width: 440px; justify-self: end; }
 .foto img {
   border-radius: var(--radio); aspect-ratio: 1; object-fit: cover; width: 100%; height: auto;
-  transform: rotate(2deg); box-shadow: 0 20px 50px rgba(0, 0, 0, .12);
-  border: 10px solid var(--blanco);
+  border: 12px solid var(--blanco); outline: 2px solid var(--negro);
+  transform: rotate(-3deg); box-shadow: 12px 12px 0 var(--naranja);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
 }
+.foto img:hover { transform: rotate(1deg) translateY(-8px) scale(1.02); box-shadow: 18px 20px 0 var(--naranja); }
+@media (prefers-reduced-motion: reduce) { .foto img { transition: none; } }
 
 /* ---------- Bloques de color ---------- */
 .bloques { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-bottom: 96px; }
