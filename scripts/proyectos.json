@@ -180,15 +180,31 @@
     {
       "slug": "fleni",
       "cover": "fleni.webp",
-      "cliente": "Fleni · Digitas",
-      "anio": "2019",
+      "cliente": "Fleni · Digitas Argentina",
+      "anio": "",
       "titulo": {
-        "es": "Fleni #ACVar",
-        "en": "Fleni #ACVar"
+        "es": "#ACVar",
+        "en": "#ACVar"
       },
       "resumen": {
-        "es": "Acción digital para que más personas reconozcan los síntomas de un ACV.",
-        "en": "A digital action to help more people recognize the symptoms of a stroke."
+        "es": "Acción digital para que más personas puedan reconocer los síntomas de un ACV.",
+        "en": "A digital activation to help more people recognize the symptoms of a stroke."
+      },
+      "desafio": {
+        "es": "Instalar en la conversación la prevención y la detección temprana del ACV, un tema médico, usando como excusa un partido de fútbol: la final de la Copa Libertadores 2019 entre Boca y River, cuando los medios no paraban de hablar de nervios, taquicardia y ánimos exaltados.",
+        "en": "Get stroke prevention and early detection into the conversation, a medical topic, using a football match as the excuse: the 2019 Copa Libertadores final between Boca and River, when the media kept talking about nerves, racing hearts and heated tempers."
+      },
+      "idea": {
+        "es": "Por esos años el fútbol estrenaba el VAR para revisar las jugadas polémicas, así que lo convertimos en #ACVar. Creamos un bot en Twitter: cada vez que alguien tuiteaba “VAR” durante la transmisión, le respondía con un consejo para detectar a tiempo los síntomas de un ACV.",
+        "en": "Football had just introduced VAR to review controversial plays, so we turned it into #ACVar. We built a Twitter bot: every time someone tweeted “VAR” during the broadcast, it replied with a tip on spotting the early signs of a stroke."
+      },
+      "objetivo": {
+        "es": "Una campaña de awareness que usara el partido como pantalla para llevar la prevención del ACV a la conversación en Twitter.",
+        "en": "An awareness campaign that used the match as a stage to bring stroke prevention into the conversation on Twitter."
+      },
+      "rol": {
+        "es": "Redactor creativo: desarrollé el concepto de la campaña, los copies de los videos y las respuestas del bot.",
+        "en": "Creative copywriter: I developed the campaign concept, the video copy and the bot's replies."
       },
       "tarjeta": {
         "marca": "Fleni",
