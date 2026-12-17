@@ -138,15 +138,31 @@
     {
       "slug": "pinta-playa",
       "cover": "pinta-playa.webp",
-      "cliente": "Walmart",
-      "anio": "2020",
+      "cliente": "Walmart · Digitas Argentina",
+      "anio": "",
       "titulo": {
-        "es": "Pinta Playa 2020",
-        "en": "Pinta Playa 2020"
+        "es": "#PintaPlaya",
+        "en": "#PintaPlaya"
       },
       "resumen": {
-        "es": "Campaña de verano para Walmart.",
-        "en": "Summer campaign for Walmart."
+        "es": "Campaña en redes para el verano 2020: un sorteo del bolso de playa de Walmart.",
+        "en": "A social media campaign for summer 2020: a giveaway of Walmart's beach bag."
+      },
+      "idea": {
+        "es": "En Argentina, cuando hay ganas de ir a la playa decimos que “pinta playa”. Lo convertimos en #PintaPlaya: un bolso de Walmart que se transforma en lona y viene cargado con productos Great Value. “Es el hit del verano y es lonita”.",
+        "en": "In Argentina, when you feel like going to the beach you say it “pinta playa”. We turned it into #PintaPlaya: a Walmart bag that turns into a beach mat and comes loaded with Great Value products. “The hit of the summer, and it’s a beach mat too.”"
+      },
+      "ejecucion": {
+        "es": "Una serie de videos para feed y stories en cuatro etapas: teaser (“Se viene el hit del verano 2020”), lanzamiento (“Llegó la #PintaPlaya”), recordatorios (“¡No te quedes sin la tuya!”) y cierre (“Últimas horas”). Cada pieza invitaba a participar del sorteo.",
+        "en": "A series of feed and stories videos in four stages: teaser (“The hit of summer 2020 is coming”), launch (“#PintaPlaya is here”), reminders (“Don’t miss out on yours!”) and wrap-up (“Last hours”). Every piece invited people to enter the giveaway."
+      },
+      "objetivo": {
+        "es": "Generar conversación y participación en las redes de Walmart durante el verano, y mostrar los productos de su marca propia Great Value.",
+        "en": "Spark conversation and engagement on Walmart’s social channels over the summer, and showcase its own Great Value products."
+      },
+      "rol": {
+        "es": "Redactor creativo: desarrollé el concepto de la campaña y los copies de los videos.",
+        "en": "Creative copywriter: I developed the campaign concept and the video copy."
       },
       "tarjeta": {
         "marca": "Walmart",
