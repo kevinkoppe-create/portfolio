@@ -212,3 +212,17 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
 
 .ubicacion { color: var(--gris); margin: 16px 0 0; font-size: .95rem; }
 .ubicacion::before { content: "📍 "; }
+
+/* Videos de un caso agrupados por etapa (teaser, lanzamiento, etc.) */
+.etapas { display: flex; flex-direction: column; gap: 56px; }
+.etapa-cabeza { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--borde); }
+.etapa-cabeza h2 { font-size: 1.5rem; font-weight: 800; margin: 0; }
+.etapa-cabeza p { margin: 0; color: var(--gris); }
+.etapa-videos { display: flex; gap: 16px; flex-wrap: wrap; }
+.etapa-videos .marco-video { height: 440px; flex: none; border-radius: 16px; overflow: hidden; }
+.marco-video.cuadrado { aspect-ratio: 1 / 1; }
+.marco-video.vertical { aspect-ratio: 9 / 16; }
+@media (max-width: 760px) {
+  .etapa-videos .marco-video { height: auto; width: 100%; }
+  .etapa-videos .marco-video.vertical { max-width: 240px; }
+}

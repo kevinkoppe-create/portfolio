@@ -275,19 +275,27 @@ def categoria(t, seccion):
 """ + pie(t)
 
 
-def modulo(slug, m):
+def modulo(slug, m, lang="es"):
+    if m["t"] == "grupo":
+        # Etapa de una campaña: encabezado, copy y sus videos lado a lado.
+        videos = "".join(modulo(slug, i, lang) for i in m["items"])
+        return (f'<section class="etapa"><div class="etapa-cabeza"><h2>{escape(m["titulo"][lang])}</h2>'
+                f'<p>{escape(m["copy"][lang])}</p></div><div class="etapa-videos">{videos}</div></section>')
     if m["t"] == "img":
         return f'<img src="/casos/{slug}/{m["src"]}" alt="" loading="lazy">'
     if m["t"] == "clip":
         return f'<video src="/casos/{slug}/{m["src"]}" controls preload="metadata" playsinline></video>'
     if m["t"] == "video":
         return f'<video src="/casos/{slug}/{m["src"]}" autoplay loop muted playsinline></video>'
-    return f'<div class="marco-video"><iframe src="{escape(m["src"])}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>'
+    formato = f' {m["formato"]}' if m.get("formato") else ""
+    return f'<div class="marco-video{formato}"><iframe src="{escape(m["src"])}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>'
 
 
 def caso(t, p, siguiente, seccion):
     lang = t["lang"]
-    cuerpo = "\n      ".join(modulo(p["slug"], m) for m in MODULOS[p["slug"]])
+    cuerpo = "\n      ".join(modulo(p["slug"], m, lang) for m in MODULOS[p["slug"]])
+    # Si el caso agrupa sus videos por etapas, van sin el marco blanco de los módulos.
+    contenedor = "etapas" if any(m["t"] == "grupo" for m in MODULOS[p["slug"]]) else "modulos"
     # Bloques de historia (desafío, idea, ejecución, objetivo, resultados, mi rol): solo aparecen si tienen texto.
     # Los resultados van aparte, debajo de las cards y destacados.
     historia = "".join(
@@ -314,7 +322,7 @@ def caso(t, p, siguiente, seccion):
     <h1>{escape(p['titulo'][lang])}</h1>
     <p class="bajada">{escape(p['resumen'][lang])}</p>
     {historia}
-    <div class="modulos">
+    <div class="{contenedor}">
       {cuerpo}
     </div>
     <a class="siguiente" href="{url_caso(t, siguiente['slug'])}">
