@@ -37,7 +37,9 @@ T = {
         "historia": [("desafio", "El desafío"), ("idea", "La idea"), ("resultados", "Resultados"), ("rol", "Mi rol")],
         "inicio": "Volver al inicio",
         "ver": "Ver caso", "volver": "Volver a proyectos", "siguiente": "Siguiente caso",
-        "contacto_titulo": "¿Charlamos?", "escribime": "Escribime", "linkedin": "LinkedIn",
+        "contacto_etiqueta": "Contacto", "contacto_titulo": "¿Charlamos un rato?",
+        "contacto_bajada": "Si creés que puedo sumar valor en tu equipo o proyecto, escribime así nos conocemos.",
+        "linkedin": "LinkedIn",
     },
     "en": {
         "lang": "en", "otro": "es", "otro_label": "ES", "base": "/en/",
@@ -58,7 +60,9 @@ T = {
         "historia": [("desafio", "The challenge"), ("idea", "The idea"), ("resultados", "Results"), ("rol", "My role")],
         "inicio": "Back to home",
         "ver": "View case", "volver": "Back to work", "siguiente": "Next case",
-        "contacto_titulo": "Let's talk", "escribime": "Email me", "linkedin": "LinkedIn",
+        "contacto_etiqueta": "Contact", "contacto_titulo": "Shall we chat?",
+        "contacto_bajada": "If you think I can add value to your team or project, drop me a line and let's meet.",
+        "linkedin": "LinkedIn",
     },
 }
 
@@ -102,16 +106,19 @@ def cabecera(t, titulo, ruta_otro_idioma):
 
 
 def pie(t):
-    links = []
+    botones = []
     if EMAIL:
-        links.append(f'<a href="mailto:{EMAIL}">{t["escribime"]} ↗</a>')
+        botones.append(f'<a class="cta principal" href="mailto:{EMAIL}">{EMAIL}</a>')
     if LINKEDIN:
-        links.append(f'<a href="{LINKEDIN}" target="_blank" rel="noopener">{t["linkedin"]} ↗</a>')
-    links.append('<a href="https://www.behance.net/kevin25_mkb666" target="_blank" rel="noopener">Behance ↗</a>')
+        botones.append(f'<a class="cta" href="{LINKEDIN}" target="_blank" rel="noopener">{t["linkedin"]} ↗</a>')
     return f"""
   <footer id="contacto" class="contacto">
-    <h2>{t['contacto_titulo']}</h2>
-    <div class="contacto-links">{''.join(links)}</div>
+    <div class="contacto-cuerpo">
+      <p class="contacto-etiqueta">{t['contacto_etiqueta']}</p>
+      <h2>{t['contacto_titulo']}</h2>
+      <p class="contacto-bajada">{t['contacto_bajada']}</p>
+      <div class="contacto-links">{''.join(botones)}</div>
+    </div>
     <p class="copy">© 2026 Kevin Marc Koppe</p>
   </footer>
 </body>
