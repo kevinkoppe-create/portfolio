@@ -286,11 +286,24 @@ def caso(t, p, siguiente, seccion):
     lang = t["lang"]
     cuerpo = "\n      ".join(modulo(p["slug"], m) for m in MODULOS[p["slug"]])
     # Bloques de historia (desafío, idea, ejecución, objetivo, resultados, mi rol): solo aparecen si tienen texto.
+    # Los resultados van aparte, debajo de las cards y destacados.
     historia = "".join(
         f'<div class="historia-item"><p class="etiqueta">{nombre}</p><p>{escape(p[clave][lang])}</p></div>'
-        for clave, nombre in t["historia"] if p.get(clave)
+        for clave, nombre in t["historia"] if p.get(clave) and clave != "resultados"
     )
     historia = f'<div class="historia">{historia}</div>' if historia else ""
+    if p.get("resultados"):
+        r = p["resultados"]
+        nombre = dict(t["historia"])["resultados"]
+        if r.get("metricas"):
+            cifras = "".join(
+                f'<div class="metrica"><strong>{escape(m["n"][lang])}</strong><span>{escape(m[lang])}</span></div>'
+                for m in r["metricas"]
+            )
+            contenido = f'<div class="metricas">{cifras}</div>'
+        else:
+            contenido = f'<p>{escape(r[lang])}</p>'
+        historia += f'<div class="resultados"><p class="etiqueta">{nombre}</p>{contenido}</div>'
     return cabecera(t, f"{escape(p['titulo'][lang])} · Kevin Marc Koppe", url_caso(T[t['otro']], p["slug"])) + f"""
   <main class="caso-pagina">
     <a class="volver" href="{t['base']}{RUTA[seccion]}/">← {t['volver']}</a>

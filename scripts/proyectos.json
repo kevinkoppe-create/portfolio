@@ -191,24 +191,46 @@
         "en": "A digital activation to help more people recognize the symptoms of a stroke."
       },
       "desafio": {
-        "es": "Instalar en la conversación la prevención y la detección temprana del ACV, un tema médico, usando como excusa un partido de fútbol: la final de la Copa Libertadores 2019 entre Boca y River, cuando los medios no paraban de hablar de nervios, taquicardia y ánimos exaltados.",
-        "en": "Get stroke prevention and early detection into the conversation, a medical topic, using a football match as the excuse: the 2019 Copa Libertadores final between Boca and River, when the media kept talking about nerves, racing hearts and heated tempers."
+        "es": "Instalar en la conversación la prevención y la detección temprana del ACV, un tema médico, usando como excusa un partido de fútbol: la final de la Copa Libertadores 2019 entre Boca y River.",
+        "en": "Get stroke prevention and early detection into the conversation, a medical topic, using a football match as the excuse: the 2019 Copa Libertadores final between Boca and River."
       },
       "idea": {
-        "es": "El VAR debutaba en la final de la Copa Libertadores 2019 entre Boca y River, y en cada jugada dudosa las menciones en Twitter se disparaban. Así nació #ACVar, para sumarnos a esa conversación y concientizar.",
-        "en": "VAR was debuting at the 2019 Copa Libertadores final between Boca and River, and every controversial play sent Twitter mentions through the roof. That's how #ACVar was born: a way to join the conversation and raise awareness."
+        "es": "El VAR debutaba en esa final, y en cada jugada dudosa las menciones en Twitter se disparaban. Así nació #ACVar, para sumarnos al trend y concientizar.",
+        "en": "VAR was debuting in that final, and every controversial play sent Twitter mentions through the roof. That's how #ACVar was born: a way to ride the trend and raise awareness."
       },
       "ejecucion": {
         "es": "Creamos un bot de Twitter que rastreaba en tiempo real las menciones de #VAR y respondía con un video que invitaba a analizar los factores de riesgo del ACV en cámara lenta y desde distintos ángulos, parodiando al VAR.",
         "en": "We built a Twitter bot that tracked #VAR mentions in real time and replied with a video inviting people to review stroke risk factors in slow motion and from different angles, parodying VAR."
       },
-      "objetivo": {
-        "es": "Una campaña de awareness que usara el partido como pantalla para llevar la prevención del ACV a la conversación en Twitter.",
-        "en": "An awareness campaign that used the match as a stage to bring stroke prevention into the conversation on Twitter."
-      },
       "resultados": {
         "es": "+150% de visitas al sitio de Fleni, +75% de consultas por mensaje directo en la cuenta de Fleni y 350.000 impresiones.",
-        "en": "+150% visits to the Fleni website, +75% direct-message inquiries to Fleni's account and 350,000 impressions."
+        "en": "+150% visits to the Fleni website, +75% direct-message inquiries to Fleni's account and 350,000 impressions.",
+        "metricas": [
+          {
+            "n": {
+              "es": "+150%",
+              "en": "+150%"
+            },
+            "es": "de visitas al sitio de Fleni",
+            "en": "visits to the Fleni website"
+          },
+          {
+            "n": {
+              "es": "+75%",
+              "en": "+75%"
+            },
+            "es": "de consultas por mensaje directo",
+            "en": "direct-message inquiries"
+          },
+          {
+            "n": {
+              "es": "350.000",
+              "en": "350,000"
+            },
+            "es": "impresiones",
+            "en": "impressions"
+          }
+        ]
       },
       "rol": {
         "es": "Redactor creativo: desarrollé el concepto de la campaña, los copies de los videos y las respuestas del bot.",
