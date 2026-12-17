@@ -133,7 +133,11 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
 .cta:hover { transform: translateY(-2px); background: rgba(255,255,255,.08); }
 .cta.principal { background: var(--blanco); color: var(--negro); border-color: var(--blanco); }
 .cta.principal:hover { background: var(--blanco); }
-.copy { max-width: 1100px; margin: 80px auto 0; opacity: .5; font-size: .85rem; }
+.pie-final { max-width: 1100px; margin: 80px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.15); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; font-size: .9rem; }
+.pie-final p { margin: 0; color: rgba(255,253,249,.65); }
+.hecho { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.hecho a { display: inline-flex; align-items: center; gap: 6px; color: var(--blanco); text-decoration: none; font-weight: 600; }
+.hecho a:hover { text-decoration: underline; }
 
 /* ---------- Celular ---------- */
 @media (max-width: 760px) {
