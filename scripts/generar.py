@@ -23,7 +23,6 @@ T = {
         "rol": "Content &amp; IA Product Designer",
         "hola": "Hola, soy <span class=\"subrayado\">Kevin</span>",
         "bajada": "Diseño productos digitales de punta a punta, combinando IA, datos y la magia de las palabras para que lo complejo se vuelva simple.",
-        "disponible": "Disponible para nuevos desafíos",
         "ubicacion": "Buenos Aires, Argentina",
         "nav": ["Sobre mí", "Proyectos", "Contacto"],
         "bloques": [("UX", "Producto y experiencia"), ("Publicidad", "Campañas y acciones"), ("PM", "Product Manager · Próximamente")],
@@ -46,7 +45,6 @@ T = {
         "rol": "Content &amp; AI Product Designer",
         "hola": "Hi, I'm <span class=\"subrayado\">Kevin</span>",
         "bajada": "I design digital products end to end, combining AI, data and the magic of words to make complex things simple.",
-        "disponible": "Open to new challenges",
         "ubicacion": "Buenos Aires, Argentina",
         "nav": ["About", "Work", "Contact"],
         "bloques": [("UX", "Product & experience"), ("Advertising", "Campaigns & activations"), ("PM", "Product Manager · Coming soon")],
@@ -175,7 +173,6 @@ def home(t):
   <main>
     <section class="hero">
       <div>
-        <p class="chip"><span class="punto"></span>{t['disponible']}</p>
         <h1>{t['hola']}</h1>
         <p class="rol">{t['rol']}</p>
         <p class="bajada">{t['bajada']}</p>
