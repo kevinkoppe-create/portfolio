@@ -158,6 +158,8 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
 .cta:hover { transform: translateY(-2px); background: rgba(255,255,255,.08); }
 .cta.principal { background: var(--blanco); color: var(--negro); border-color: var(--blanco); }
 .cta.principal:hover { background: var(--blanco); }
+.contacto.solo-pie { padding-top: 8px; }
+.contacto.solo-pie .pie-final { margin-top: 0; border-top: 0; }
 .pie-final { max-width: 1100px; margin: 80px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.15); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; font-size: .9rem; }
 .pie-final p { margin: 0; color: rgba(255,253,249,.65); }
 .hecho { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }

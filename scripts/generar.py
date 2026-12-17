@@ -140,20 +140,22 @@ ICONO_GITHUB = '<svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="1
 ICONO_VERCEL = '<svg aria-hidden="true" viewBox="0 0 16 14" width="14" height="12"><path fill="currentColor" d="M8 0l8 14H0z"/></svg>'
 
 
-def pie(t):
+def pie(t, contacto=True):
+    """Pie de página. En las páginas de caso va sin la sección de contacto (contacto=False)."""
     botones = []
     if EMAIL:
         botones.append(f'<a class="cta principal" href="mailto:{EMAIL}">{EMAIL}</a>')
     if LINKEDIN:
         botones.append(f'<a class="cta" href="{LINKEDIN}" target="_blank" rel="noopener">{t["linkedin"]} ↗</a>')
-    return f"""
-  <footer id="contacto" class="contacto">
-    <div class="contacto-cuerpo">
+    cuerpo = f"""<div class="contacto-cuerpo">
       <p class="contacto-etiqueta">{t['contacto_etiqueta']}</p>
       <h2>{t['contacto_titulo']}</h2>
       <p class="contacto-bajada">{t['contacto_bajada']}</p>
       <div class="contacto-links">{''.join(botones)}</div>
-    </div>
+    </div>""" if contacto else ""
+    return f"""
+  <footer id="contacto" class="contacto{'' if contacto else ' solo-pie'}">
+    {cuerpo}
     <div class="pie-final">
       <p>© 2026 Kevin Marc Koppe</p>
       <p class="hecho">{t['construido']}
@@ -304,7 +306,7 @@ def caso(t, p, siguiente, seccion):
       <strong>{escape(siguiente['titulo'][lang])} →</strong>
     </a>
   </main>
-""" + pie(t)
+""" + pie(t, contacto=False)
 
 
 def escribir(ruta, html):
