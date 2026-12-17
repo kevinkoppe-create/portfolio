@@ -135,7 +135,7 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
 .caso-pagina { padding-top: 56px; padding-bottom: 64px; }
 .volver { display: inline-block; text-decoration: none; color: var(--gris); margin-bottom: 40px; }
 .caso-pagina h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 800; margin: 0 0 20px; max-width: 18ch; }
-.caso-pagina .bajada { margin-bottom: 48px; }
+.caso-pagina .bajada { margin-bottom: 48px; max-width: 72ch; text-wrap: pretty; }
 .modulos { display: flex; flex-direction: column; gap: 0; border-radius: var(--radio); overflow: hidden; background: var(--blanco); }
 .modulos img, .modulos video { width: 100%; }
 .marco-video { position: relative; aspect-ratio: 16 / 9; background: #111; }
@@ -212,3 +212,18 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
 
 .ubicacion { color: var(--gris); margin: 16px 0 0; font-size: .95rem; }
 .ubicacion::before { content: "📍 "; }
+
+/* Videos de un caso agrupados por etapa (teaser, lanzamiento, etc.) */
+.etapas { display: flex; flex-direction: column; gap: 56px; }
+.etapa-cabeza { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--borde); }
+.etapa-cabeza .etiqueta { margin: 0 0 4px; }
+.etapa-cabeza h2 { font-size: 1.5rem; font-weight: 800; margin: 0 0 6px; }
+.etapa-cabeza p:last-child { margin: 0; font-size: 1.25rem; font-weight: 600; color: var(--naranja); }
+.etapa-videos { display: flex; gap: 16px; flex-wrap: wrap; }
+.etapa-videos .marco-video { height: 440px; flex: none; border-radius: 16px; overflow: hidden; }
+.marco-video.cuadrado { aspect-ratio: 1 / 1; }
+.marco-video.vertical { aspect-ratio: 9 / 16; }
+@media (max-width: 760px) {
+  .etapa-videos .marco-video { height: auto; width: 100%; }
+  .etapa-videos .marco-video.vertical { max-width: 240px; }
+}

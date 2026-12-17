@@ -539,32 +539,95 @@
  ],
  "pinta-playa": [
   {
-   "t": "embed",
-   "src": "https://player.vimeo.com/video/422820699"
+   "t": "grupo",
+   "titulo": {
+    "es": "Teaser",
+    "en": "Teaser"
+   },
+   "copy": {
+    "es": "“Se viene el hit del verano 2020”",
+    "en": "“The hit of summer 2020 is coming”"
+   },
+   "items": [
+    {
+     "t": "embed",
+     "src": "https://player.vimeo.com/video/422820699",
+     "formato": "cuadrado"
+    },
+    {
+     "t": "embed",
+     "src": "https://player.vimeo.com/video/422819569",
+     "formato": "vertical"
+    }
+   ],
+   "n": 1
   },
   {
-   "t": "embed",
-   "src": "https://player.vimeo.com/video/422819569"
+   "t": "grupo",
+   "titulo": {
+    "es": "Lanzamiento",
+    "en": "Launch"
+   },
+   "copy": {
+    "es": "“Llegó la #PintaPlaya”",
+    "en": "“#PintaPlaya is here”"
+   },
+   "items": [
+    {
+     "t": "embed",
+     "src": "https://player.vimeo.com/video/422819800",
+     "formato": "cuadrado"
+    },
+    {
+     "t": "embed",
+     "src": "https://player.vimeo.com/video/422819667",
+     "formato": "vertical"
+    }
+   ],
+   "n": 2
   },
   {
-   "t": "embed",
-   "src": "https://player.vimeo.com/video/422819800"
+   "t": "grupo",
+   "titulo": {
+    "es": "Recordatorios",
+    "en": "Reminders"
+   },
+   "copy": {
+    "es": "“¡No te quedes sin la tuya!”",
+    "en": "“Don’t miss out on yours!”"
+   },
+   "items": [
+    {
+     "t": "embed",
+     "src": "https://player.vimeo.com/video/422820219",
+     "formato": "cuadrado"
+    },
+    {
+     "t": "embed",
+     "src": "https://player.vimeo.com/video/422820022",
+     "formato": "vertical"
+    }
+   ],
+   "n": 3
   },
   {
-   "t": "embed",
-   "src": "https://player.vimeo.com/video/422819667"
-  },
-  {
-   "t": "embed",
-   "src": "https://player.vimeo.com/video/422820022"
-  },
-  {
-   "t": "embed",
-   "src": "https://player.vimeo.com/video/422820219"
-  },
-  {
-   "t": "embed",
-   "src": "https://player.vimeo.com/video/422820596"
+   "t": "grupo",
+   "titulo": {
+    "es": "Cierre",
+    "en": "Wrap-up"
+   },
+   "copy": {
+    "es": "“Últimas horas”",
+    "en": "“Last hours”"
+   },
+   "items": [
+    {
+     "t": "embed",
+     "src": "https://player.vimeo.com/video/422820596",
+     "formato": "vertical"
+    }
+   ],
+   "n": 4
   }
  ],
  "coca-cola-summer": [
