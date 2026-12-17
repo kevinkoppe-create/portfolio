@@ -180,6 +180,11 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
 .mini .caso-img { margin-bottom: 16px; }
 .mini:hover .caso-img img { transform: scale(1.04); }
 .mini h3 { font-size: 1.35rem; margin: 0; }
+.grilla.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; }
+.grilla.tres .mini h3 { font-size: 1.15rem; }
+.grilla.tres .mini .caso-img { margin-bottom: 12px; outline: 1px solid var(--borde); outline-offset: -1px; }
+.grilla.tres .meta { margin-bottom: 4px; }
+@media (max-width: 1000px) and (min-width: 761px) { .grilla.tres { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------- Historia de cada caso ---------- */
 .historia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 48px; }
@@ -188,7 +193,7 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
 .modulos video[controls] { background: #000; }
 
 @media (max-width: 760px) {
-  .grilla, .historia { grid-template-columns: 1fr; }
+  .grilla, .grilla.tres, .historia { grid-template-columns: 1fr; }
 }
 
 /* ---------- Páginas de categoría ---------- */
