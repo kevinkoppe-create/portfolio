@@ -20,7 +20,7 @@ LINKEDIN = "https://www.linkedin.com/in/kevin-koppe"
 T = {
     "es": {
         "lang": "es", "otro": "en", "otro_label": "EN", "base": "/",
-        "rol": "Content &amp; IA Product Designer",
+        "rol": "Sr Content &amp; IA Product Designer",
         "hola": "Hola, soy <span class=\"subrayado\">Kevin</span>",
         "bajada": "Diseño productos digitales de punta a punta, combinando IA, datos y la magia de las palabras para que sean fáciles de usar.",
         "ubicacion": "Buenos Aires, Argentina",
@@ -44,7 +44,7 @@ T = {
     },
     "en": {
         "lang": "en", "otro": "es", "otro_label": "ES", "base": "/en/",
-        "rol": "Content &amp; AI Product Designer",
+        "rol": "Sr Content &amp; AI Product Designer",
         "hola": "Hi, I'm <span class=\"subrayado\">Kevin</span>",
         "bajada": "I design digital products end to end, combining AI, data and the magic of words to make them easy to use.",
         "ubicacion": "Buenos Aires, Argentina",
