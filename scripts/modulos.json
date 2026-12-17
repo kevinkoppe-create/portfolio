@@ -519,10 +519,6 @@
  ],
  "fleni": [
   {
-   "t": "img",
-   "src": "img/01.webp"
-  },
-  {
    "t": "clip",
    "src": "img/fleni.mp4"
   }

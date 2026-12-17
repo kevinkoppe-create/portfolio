@@ -195,12 +195,20 @@
         "en": "Get stroke prevention and early detection into the conversation, a medical topic, using a football match as the excuse: the 2019 Copa Libertadores final between Boca and River, when the media kept talking about nerves, racing hearts and heated tempers."
       },
       "idea": {
-        "es": "Por esos años el fútbol estrenaba el VAR para revisar las jugadas polémicas, así que lo convertimos en #ACVar. Creamos un bot en Twitter: cada vez que alguien tuiteaba “VAR” durante la transmisión, le respondía con un consejo para detectar a tiempo los síntomas de un ACV.",
-        "en": "Football had just introduced VAR to review controversial plays, so we turned it into #ACVar. We built a Twitter bot: every time someone tweeted “VAR” during the broadcast, it replied with a tip on spotting the early signs of a stroke."
+        "es": "El VAR debutaba en la final de la Copa Libertadores 2019 entre Boca y River, y en cada jugada dudosa las menciones en Twitter se disparaban. Así nació #ACVar, para sumarnos a esa conversación y concientizar.",
+        "en": "VAR was debuting at the 2019 Copa Libertadores final between Boca and River, and every controversial play sent Twitter mentions through the roof. That's how #ACVar was born: a way to join the conversation and raise awareness."
+      },
+      "ejecucion": {
+        "es": "Creamos un bot de Twitter que rastreaba en tiempo real las menciones de #VAR y respondía con un video que invitaba a analizar los factores de riesgo del ACV en cámara lenta y desde distintos ángulos, parodiando al VAR.",
+        "en": "We built a Twitter bot that tracked #VAR mentions in real time and replied with a video inviting people to review stroke risk factors in slow motion and from different angles, parodying VAR."
       },
       "objetivo": {
         "es": "Una campaña de awareness que usara el partido como pantalla para llevar la prevención del ACV a la conversación en Twitter.",
         "en": "An awareness campaign that used the match as a stage to bring stroke prevention into the conversation on Twitter."
+      },
+      "resultados": {
+        "es": "+150% de visitas al sitio de Fleni, +75% de consultas por mensaje directo en la cuenta de Fleni y 350.000 impresiones.",
+        "en": "+150% visits to the Fleni website, +75% direct-message inquiries to Fleni's account and 350,000 impressions."
       },
       "rol": {
         "es": "Redactor creativo: desarrollé el concepto de la campaña, los copies de los videos y las respuestas del bot.",
