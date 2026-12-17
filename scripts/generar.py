@@ -42,7 +42,7 @@ T = {
         "ux_titulo": "Proyectos de UX", "ux_bajada": "Casos de producto, con decisiones, aprendizajes y resultados.",
         "pub_titulo": "Campañas y acciones digitales", "pub_bajada": "Algo de lo que hice en mi etapa de redactor creativo.",
         "pm_titulo": "Product Manager", "pm_bajada": "Esta sección está en construcción. Muy pronto.",
-        "historia": [("desafio", "El desafío"), ("idea", "La idea"), ("resultados", "Resultados"), ("rol", "Mi rol")],
+        "historia": [("desafio", "El desafío"), ("idea", "La idea"), ("objetivo", "El objetivo"), ("resultados", "Resultados"), ("rol", "Mi rol")],
         "inicio": "Volver al inicio",
         "ver": "Ver caso", "volver": "Volver a proyectos", "siguiente": "Siguiente caso",
         "contacto_etiqueta": "Contacto", "contacto_titulo": "¿Charlamos un rato?",
@@ -73,7 +73,7 @@ T = {
         "ux_titulo": "UX work", "ux_bajada": "Product case studies, with decisions, learnings and results.",
         "pub_titulo": "Digital campaigns and activations", "pub_bajada": "Some of what I did back in my creative copywriter days.",
         "pm_titulo": "Product Manager", "pm_bajada": "This section is under construction. Coming soon.",
-        "historia": [("desafio", "The challenge"), ("idea", "The idea"), ("resultados", "Results"), ("rol", "My role")],
+        "historia": [("desafio", "The challenge"), ("idea", "The idea"), ("objetivo", "The goal"), ("resultados", "Results"), ("rol", "My role")],
         "inicio": "Back to home",
         "ver": "View case", "volver": "Back to work", "siguiente": "Next case",
         "contacto_etiqueta": "Contact", "contacto_titulo": "Shall we chat?",
@@ -283,7 +283,7 @@ def modulo(slug, m):
 def caso(t, p, siguiente, seccion):
     lang = t["lang"]
     cuerpo = "\n      ".join(modulo(p["slug"], m) for m in MODULOS[p["slug"]])
-    # Bloques de historia (desafío, idea, resultados, mi rol): solo aparecen si tienen texto.
+    # Bloques de historia (desafío, idea, objetivo, resultados, mi rol): solo aparecen si tienen texto.
     historia = "".join(
         f'<div class="historia-item"><p class="etiqueta">{nombre}</p><p>{escape(p[clave][lang])}</p></div>'
         for clave, nombre in t["historia"] if p.get(clave)
@@ -292,7 +292,7 @@ def caso(t, p, siguiente, seccion):
     return cabecera(t, f"{escape(p['titulo'][lang])} · Kevin Marc Koppe", url_caso(T[t['otro']], p["slug"])) + f"""
   <main class="caso-pagina">
     <a class="volver" href="{t['base']}{RUTA[seccion]}/">← {t['volver']}</a>
-    <p class="meta">{escape(p['cliente'])} · {p['anio']}</p>
+    <p class="meta">{escape(p['cliente'])}{' · ' + p['anio'] if p['anio'] else ''}</p>
     <h1>{escape(p['titulo'][lang])}</h1>
     <p class="bajada">{escape(p['resumen'][lang])}</p>
     {historia}

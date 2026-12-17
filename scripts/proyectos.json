@@ -202,26 +202,30 @@
       "slug": "story-check",
       "cover": "story-check.webp",
       "cliente": "Walmart · Digitas Argentina",
-      "anio": "2019",
+      "anio": "",
       "titulo": {
         "es": "Story Check, una historia que salva vidas",
         "en": "Story Check, a story that saves lives"
       },
       "resumen": {
-        "es": "Para el Día Mundial de la Lucha contra el Cáncer de Mama, convertimos el logo de Walmart en un tutorial de autoexamen de 50 segundos.",
-        "en": "For World Breast Cancer Day, we turned the Walmart logo into a 50-second breast self-exam tutorial."
+        "es": "Convertimos el logo de Walmart en un tutorial de autoexamen.",
+        "en": "We turned the Walmart logo into a self-exam tutorial."
       },
       "desafio": {
-        "es": "Cada 19 de octubre, en el Día Mundial de la Lucha contra el Cáncer de Mama, muchas marcas se tiñen de rosa pero pocas aportan algo concreto. Walmart, una marca muy tradicional y familiar, necesitaba una activación especial para ese día.",
-        "en": "Every October 19, on World Breast Cancer Day, many brands turn pink but few offer anything useful. Walmart, a very traditional family brand, needed a special activation for that day."
+        "es": "El 19 de octubre, Día Mundial de la Lucha contra el Cáncer de Mama, hicimos una activación para incentivar el autochequeo.",
+        "en": "On October 19, World Breast Cancer Day, we created an activation to encourage breast self-exams."
       },
       "idea": {
-        "es": "El logo de Walmart, la chispa, tiene un punto en el centro que recuerda a una mama. Lo duplicamos, pusimos uno al lado del otro y, animándolo, mostramos paso a paso cómo hacer el autoexamen. El objetivo: que las mujeres no se dejen estar y, ante cualquier nódulo, dolor o molestia, consulten a un médico.",
-        "en": "Walmart's spark logo has a dot in the center that resembles a breast. We duplicated it side by side and animated it to show the self-exam step by step. The goal: encourage women not to put it off and to see a doctor if they notice any lump, pain or discomfort."
+        "es": "El logo de Walmart tiene un punto en el centro que se asemeja a una mama. Lo duplicamos y, con animación, mostramos paso a paso cómo hacer un autoexamen mamario.",
+        "en": "The Walmart logo has a dot in the center that resembles a breast. We duplicated it and used animation to show, step by step, how to do a breast self-exam."
+      },
+      "objetivo": {
+        "es": "Incentivar a las mujeres a hacerse un chequeo para detectar a tiempo cualquier nódulo, dolor o molestia, y que acudan al médico a consultar.",
+        "en": "Encourage women to check themselves so they can catch any lump, pain or discomfort early, and see a doctor."
       },
       "rol": {
-        "es": "Redactor creativo. Pensé el concepto de la campaña junto con el director creativo de la agencia.",
-        "en": "Creative copywriter. I came up with the campaign concept together with the agency's creative director."
+        "es": "Redactor creativo: desarrollé el concepto de la campaña y la ejecución del video.",
+        "en": "Creative copywriter: I developed the campaign concept and the video execution."
       },
       "tarjeta": {
         "marca": "Walmart",
